@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* Mesmos tokens visuais do app (neutro, sem roxo). */
+@theme {
+  --color-ground: #f6f6f7;
+  --color-surface: #ffffff;
+  --color-ink: #191a1f;
+  --color-muted: #6b7280;
+  --color-line: #e3e4e7;
+  --color-accent: #52525b;
+  --color-accent-soft: #f0f0f2;
+  --color-icon: #3b5bdb;
+
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-display: var(--font-familjen), var(--font-plex-sans), sans-serif;
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--color-icon);
+  outline-offset: 2px;
+}
