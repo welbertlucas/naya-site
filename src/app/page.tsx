@@ -76,7 +76,8 @@ export default function Home() {
         </section>
 
         <section id="gente" aria-labelledby="t-gente" className={section}>
-          <h2 id="t-gente" className={h2}><span className="sr-only">{m.gente}. </span>Quando o assunto é de gente, ela chama gente.</h2>
+          {/* Centralizado: fica no eixo das mãos, que ocupam a largura toda logo abaixo. */}
+          <h2 id="t-gente" className={`${h2} mx-auto max-w-[22ch] text-center`}><span className="sr-only">{m.gente}. </span>Quando o assunto exige cuidado humano, a Naya chama uma pessoa.</h2>
           <HandsScroll />
           <Transcript lines={GENTE} />
           <ul className={`${body} flex flex-col gap-3`}>
