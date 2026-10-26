@@ -53,7 +53,8 @@ export default function Home() {
         </section>
 
         <section id="naya" aria-labelledby="t-naya" className={`${section} gap-10`}>
-          <h2 id="t-naya" className={h2}><span className="sr-only">{m.naya}. </span>Uma atendente. Tudo o que ela faz, conectado.</h2>
+          {/* Centralizado, como o título das mãos: o mapa é simétrico em volta da marca. */}
+          <h2 id="t-naya" className={`${h2} mx-auto max-w-[22ch] text-center`}><span className="sr-only">{m.naya}. </span>Uma atendente. Tudo o que ela faz, conectado.</h2>
           <NayaMap />
         </section>
 
