@@ -136,7 +136,6 @@ export default function Home() {
             <span>© {new Date().getFullYear()} Naya.ia</span>
             <Link href="/privacidade" className="underline-offset-4 hover:text-ink hover:underline">Privacidade</Link>
             <a href={`mailto:${CONTACT_EMAIL}`} className="underline-offset-4 hover:text-ink hover:underline">{CONTACT_EMAIL}</a>
-            <a href={`${APP}/login`} className="underline-offset-4 hover:text-ink hover:underline">Entrar</a>
           </footer>
         </section>
       </main>
