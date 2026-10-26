@@ -73,7 +73,6 @@ export function DayClock({ moments = MOMENTS }: { moments?: Moment[] }) {
             ))}
           </ol>
         </nav>
-        <a href="https://app.naya.ia.br/login" className="display rounded-lg border border-line px-4 py-2 text-sm font-semibold hover:border-accent lg:w-full lg:text-center">Entrar</a>
       </aside>
     </>
   );
