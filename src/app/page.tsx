@@ -102,6 +102,17 @@ export default function Home() {
         <section id="fim" aria-labelledby="t-fim" className={`${section} min-h-[90vh]`}>
           <h2 id="t-fim" className="display max-w-[14ch] text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[0.98]"><span className="sr-only">{m.fim}. </span>Amanhã, às 3h12, ela está lá de novo.</h2>
           <p className={body}>Estamos abrindo o piloto para poucos negócios, sem cobrança durante essa fase.</p>
+          <aside aria-labelledby="t-privacidade" className="mt-16 flex max-w-xl flex-col gap-4 border-t border-line pt-8">
+            <h3 id="t-privacidade" className="display text-2xl font-bold leading-tight">Privacidade e proteção de dados</h3>
+            <p className="display text-lg font-semibold leading-snug">Segurança e privacidade como parte da nossa tecnologia.</p>
+            <p className="text-[1.0625rem] leading-[1.65]">
+              A Naya.ia é desenvolvida com foco na proteção de dados pessoais e em práticas de segurança alinhadas aos princípios da Lei Geral de Proteção de Dados (LGPD).
+            </p>
+            <p className="text-[1.0625rem] leading-[1.65]">
+              Nossa abordagem considera boas práticas internacionais de gestão da privacidade, tendo como referência a ISO/IEC 27701, padrão voltado à gestão de informações de privacidade.
+            </p>
+            <p className="text-[1.0625rem] leading-[1.65]">Compromisso com a transparência, a segurança e a evolução contínua dos nossos controles.</p>
+          </aside>
           <footer className="mt-16 flex max-w-xl flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-muted">
             <span>© {new Date().getFullYear()} Naya.ia</span>
             <Link href="/privacidade" className="underline-offset-4 hover:text-ink hover:underline">Privacidade</Link>
