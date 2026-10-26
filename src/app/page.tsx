@@ -81,9 +81,7 @@ export default function Home() {
           <h2 id="t-retorno" className={h2}><span className="sr-only">{m.retorno}. </span>Pediu preço e sumiu? Ela volta para a conversa.</h2>
           <p className={body}>A Naya retoma o contato com quem perguntou e não agendou, com quem faltou e com quem deixou a conversa parada.</p>
           <Transcript lines={RETORNO} />
-          <p className="max-w-[34rem] border-l-2 border-accent pl-5 text-[1.0625rem] leading-[1.65]">
-            <strong className="display font-semibold">Em desenvolvimento:</strong> integração com o sistema de gestão do seu negócio. Quando alguém começa a contratar e não termina, ou quando uma cobrança falha, a Naya recebe o aviso, conversa com a pessoa e envia o link de pagamento.
-          </p>
+          <p className={`${body} text-muted`}>A Naya se integra ao sistema do seu negócio, desde que ele permita integração.</p>
         </section>
 
         <section id="satisfacao" aria-labelledby="t-satisfacao" className={section}>
