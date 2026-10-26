@@ -1,4 +1,7 @@
 import { DayClock } from "@/components/day-clock";
+import { BrainVideo } from "@/components/brain-video";
+import { NayaMap } from "@/components/naya-map";
+import { HandsScroll } from "@/components/hands-scroll";
 import { LiveTranscript } from "@/components/live-transcript";
 import { type Line, Transcript } from "@/components/transcript";
 import Link from "next/link";
@@ -31,7 +34,9 @@ export default function Home() {
       <a href="#madrugada" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-ground">Ir para o conteúdo</a>
       <DayClock />
       <main className="lg:pl-72">
-        <section id="madrugada" aria-labelledby="t-madrugada" className={`${section} pt-32 lg:pt-24`}>
+        <section id="madrugada" aria-labelledby="t-madrugada" className={`${section} overflow-x-clip pt-32 lg:pt-24`}>
+          {/* O Cérebro da Naya, grande e saindo pela direita, atrás do texto (como o globo do unitedcarriers.com). */}
+          <BrainVideo className="brain-hero pointer-events-none absolute right-[-32vw] top-20 z-0 aspect-square w-[100vw] opacity-70 sm:right-[-18vw] sm:w-[80vw] lg:right-[-7vw] lg:top-1/2 lg:w-[56vw] lg:max-w-[980px] lg:-translate-y-1/2 lg:opacity-100" />
           <h1 id="t-madrugada" className="display max-w-[16ch] text-[clamp(2.75rem,7.4vw,6rem)] font-extrabold leading-[0.96]">
             <span className="sr-only">{m.madrugada}. </span>O cliente pergunta às 3h12. A Naya responde.
           </h1>
@@ -46,6 +51,11 @@ export default function Home() {
           <p className="max-w-[34rem] text-sm text-muted">
             Responde em português, inglês e espanhol, entende áudio e responde em áudio. Hoje atende pelo WhatsApp; o Instagram está em validação. Em piloto, sem cobrança.
           </p>
+        </section>
+
+        <section id="naya" aria-labelledby="t-naya" className={`${section} gap-10`}>
+          <h2 id="t-naya" className={h2}><span className="sr-only">{m.naya}. </span>Uma atendente. Tudo o que ela faz, conectado.</h2>
+          <NayaMap />
         </section>
 
         <section id="resumo" aria-labelledby="t-resumo" className={section}>
@@ -68,6 +78,7 @@ export default function Home() {
 
         <section id="gente" aria-labelledby="t-gente" className={section}>
           <h2 id="t-gente" className={h2}><span className="sr-only">{m.gente}. </span>Quando o assunto é de gente, ela chama gente.</h2>
+          <HandsScroll />
           <Transcript lines={GENTE} />
           <ul className={`${body} flex flex-col gap-3`}>
             <li>Se perguntarem, ela diz que é uma IA.</li>
