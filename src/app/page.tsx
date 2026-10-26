@@ -118,7 +118,21 @@ export default function Home() {
           <div className="flex flex-wrap gap-3">
             <a href={`${APP}/demo`} className={`${btn} bg-accent text-on-accent hover:opacity-90`}>Conversar com a Naya</a>
           </div>
-          <footer className="mt-24 flex max-w-xl flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-muted">
+          <aside aria-labelledby="t-privacidade" className="mt-16 flex max-w-xl flex-col gap-4 border-t border-line pt-8">
+            <h3 id="t-privacidade" className="display text-2xl font-bold leading-tight">Privacidade e proteção de dados</h3>
+            <p className="display text-lg font-semibold leading-snug">Segurança e privacidade como parte da nossa tecnologia.</p>
+            <p className="text-[1.0625rem] leading-[1.65]">
+              A Naya.ia é desenvolvida com foco na proteção de dados pessoais e em práticas de segurança alinhadas aos princípios da Lei Geral de Proteção de Dados (LGPD).
+            </p>
+            <p className="text-[1.0625rem] leading-[1.65]">
+              Nossa abordagem considera boas práticas internacionais de gestão da privacidade, tendo como referência a ISO/IEC 27701, padrão voltado à gestão de informações de privacidade.
+            </p>
+            <p className="text-[1.0625rem] leading-[1.65]">Compromisso com a transparência, a segurança e a evolução contínua dos nossos controles.</p>
+            <Link href="/privacidade" className="display w-fit font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:opacity-80">
+              Conheça nossas práticas de privacidade e segurança
+            </Link>
+          </aside>
+          <footer className="mt-16 flex max-w-xl flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-muted">
             <span>© {new Date().getFullYear()} Naya.ia</span>
             <Link href="/privacidade" className="underline-offset-4 hover:text-ink hover:underline">Privacidade</Link>
             <a href={`mailto:${CONTACT_EMAIL}`} className="underline-offset-4 hover:text-ink hover:underline">{CONTACT_EMAIL}</a>
