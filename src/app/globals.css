@@ -4,13 +4,14 @@
    Todos os pares texto/fundo passam de 4,5:1. Paleta da família do logo (azul-violeta); nada de creme nem de preto com acento ácido. */
 :root {
   --bg: #12123a; --ink: #f2f3ff; --muted: #b3b6e6; --line: #33337a; --accent: #9a93ff; --on-accent: #12123a;
-  --sun-x: 78vw; --sun-y: 14vh; --sun-size: 9rem; --sun-a: #dfe3ff; --sun-b: #8f9cff; --sun-glow: 0.35;
+  /* valores iniciais do céu (meia-noite); depois o relógio do dia atualiza em cada quadro (src/lib/sky.ts) */
+  --sky-top: #060822; --sky-mid: #0c0d34; --sky-bot: #1a1a52; --star: 1; --cloud: 0.1; --cloud-color: #3a3a8a;
 }
-[data-tempo="noite"] { --bg: #12123a; --ink: #f2f3ff; --muted: #b3b6e6; --line: #33337a; --accent: #9a93ff; --on-accent: #12123a; --sun-x: 89vw; --sun-y: 13vh; --sun-size: 7rem; --sun-a: #e8ebff; --sun-b: #a3acff; --sun-glow: 0.3; }
-[data-tempo="manha"] { --bg: #e6e9ff; --ink: #14143a; --muted: #484b84; --line: #c3c9f6; --accent: #4f46e5; --on-accent: #ffffff; --sun-x: 90vw; --sun-y: 78vh; --sun-size: 10rem; --sun-a: #ffffff; --sun-b: #9fb0ff; --sun-glow: 0.55; }
-[data-tempo="dia"] { --bg: #f7f8ff; --ink: #14143a; --muted: #4e5189; --line: #d8dcfa; --accent: #4338ca; --on-accent: #ffffff; --sun-x: 90vw; --sun-y: 11vh; --sun-size: 6rem; --sun-a: #ffffff; --sun-b: #8f9cff; --sun-glow: 0.5; }
-[data-tempo="tarde"] { --bg: #dcd7ff; --ink: #1b1646; --muted: #51468d; --line: #bbb2f0; --accent: #4c2fd1; --on-accent: #ffffff; --sun-x: 90vw; --sun-y: 46vh; --sun-size: 9rem; --sun-a: #f3f0ff; --sun-b: #8b79f5; --sun-glow: 0.5; }
-[data-tempo="entardecer"] { --bg: #3a2d8f; --ink: #f6f4ff; --muted: #d2ccfb; --line: #5b4db9; --accent: #c9c2ff; --on-accent: #231a66; --sun-x: 88vw; --sun-y: 76vh; --sun-size: 12rem; --sun-a: #e9e4ff; --sun-b: #7f6df0; --sun-glow: 0.6; }
+[data-tempo="noite"] { --bg: #12123a; --ink: #f2f3ff; --muted: #b3b6e6; --line: #33337a; --accent: #9a93ff; --on-accent: #12123a; }
+[data-tempo="manha"] { --bg: #e6e9ff; --ink: #14143a; --muted: #484b84; --line: #c3c9f6; --accent: #4f46e5; --on-accent: #ffffff; }
+[data-tempo="dia"] { --bg: #f7f8ff; --ink: #14143a; --muted: #4e5189; --line: #d8dcfa; --accent: #4338ca; --on-accent: #ffffff; }
+[data-tempo="tarde"] { --bg: #dcd7ff; --ink: #1b1646; --muted: #51468d; --line: #bbb2f0; --accent: #4c2fd1; --on-accent: #ffffff; }
+[data-tempo="entardecer"] { --bg: #3a2d8f; --ink: #f6f4ff; --muted: #d2ccfb; --line: #5b4db9; --accent: #c9c2ff; --on-accent: #231a66; }
 
 @theme inline {
   --color-ground: var(--bg);
@@ -25,25 +26,15 @@
 
 html { scroll-behavior: smooth; }
 body {
-  background: var(--bg);
+  background: var(--sky-mid);
   color: var(--ink);
   font-family: var(--font-newsreader), Georgia, serif;
-  transition: background-color 1.2s ease, color 1.2s ease;
+  transition: color 1.2s ease;
 }
 /* Em tela estreita o texto ocupa a largura toda: o sol fica menor e mais discreto para não competir com o título. */
-@media (max-width: 1023px) { .sun { --sun-scale: 0.55; opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  body, .sun { transition: none !important; }
-}
-
-/* O círculo do logo vira lua e sol: muda de lugar e de cor a cada tempo do dia. */
-.sun {
-  position: fixed; z-index: 0; pointer-events: none;
-  left: var(--sun-x); top: var(--sun-y); width: calc(var(--sun-size) * var(--sun-scale, 1)); height: calc(var(--sun-size) * var(--sun-scale, 1)); translate: -50% -50%;
-  border-radius: 9999px; opacity: 0.72; background: radial-gradient(circle at 35% 30%, var(--sun-a), var(--sun-b) 70%);
-  box-shadow: 0 0 calc(var(--sun-size) * 0.9) calc(var(--sun-size) * 0.25) color-mix(in srgb, var(--sun-b) calc(var(--sun-glow) * 100%), transparent);
-  transition: left 1.4s cubic-bezier(.3,.7,.2,1), top 1.4s cubic-bezier(.3,.7,.2,1), width 1.4s ease, height 1.4s ease, box-shadow 1.4s ease;
+  body { transition: none !important; }
 }
 
 :where(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
@@ -51,3 +42,34 @@ body {
 
 .display { font-family: var(--font-bricolage), system-ui, sans-serif; letter-spacing: -0.03em; font-variation-settings: "wdth" 100; }
 .tabular { font-variant-numeric: tabular-nums; }
+
+/* O céu: degradê de reserva (cores do relógio do dia) com o canvas WebGL por cima (src/components/sky.tsx). */
+.sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: linear-gradient(to bottom, var(--sky-top) 0%, var(--sky-mid) 62%, var(--sky-bot) 100%); }
+.sky-gl { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Ondas de luz no ponto em que os dedos se tocam (src/components/hands-scroll.tsx): um brilho fixo enquanto estão juntos e duas ondas a cada encontro. */
+.touch-fx { position: absolute; width: 0; height: 0; z-index: 20; pointer-events: none; transition: opacity .3s ease; }
+.touch-fx::before, .touch-fx::after { content: ""; position: absolute; left: 0; top: 0; translate: -50% -50%; border-radius: 9999px; width: 3rem; height: 3rem;
+  border: 2px solid #b9c0ff; box-shadow: 0 0 24px 4px #8f9cff, inset 0 0 18px #8f9cff; opacity: 0; }
+.touch-fx.on::before, .touch-fx.on::after { animation: ripple 1.5s cubic-bezier(.2,.6,.3,1) both; }
+.touch-fx.on::after { animation-delay: .25s; border-color: #dfe3ff; }
+.touch-fx { background: radial-gradient(circle, #eef0ff 0, #9aa6ff 30%, transparent 70%); box-shadow: 0 0 40px 18px rgba(143, 156, 255, .55); border-radius: 9999px; }
+@keyframes ripple { 0% { opacity: .95; scale: .2; } 100% { opacity: 0; scale: 3.4; } }
+@media (prefers-reduced-motion: reduce) { .touch-fx::before, .touch-fx::after { display: none; } }
+
+/* Mapa da Naya (src/components/naya-map.tsx): linhas finas que se desenham quando o mapa entra na tela e acendem com o mouse no menu. */
+.map-line { stroke: var(--muted); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .45; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(.3,.7,.2,1) var(--d, 0s), opacity .3s, stroke .3s; }
+.map-line-sub { opacity: .3; }
+.naya-map[data-live] .map-line { stroke-dashoffset: 0; }
+.map-sub, .map-group > a { transition: opacity .6s ease var(--d, 0s), color .3s; }
+.naya-map:not([data-live]) .map-sub { opacity: 0; }
+.naya-map:not([data-live]) .map-group > a { opacity: 0; }
+.map-group:hover .map-line, .map-group:focus-within .map-line { stroke: var(--accent); opacity: .95; }
+.map-group:hover .map-sub, .map-group:focus-within .map-sub { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .map-line, .map-sub, .map-group > a { transition: none; } }
+
+/* Na primeira seção o cérebro fica atrás: todo o resto da seção sobe uma camada. */
+#madrugada > :not(.brain-hero) { position: relative; z-index: 1; }
+
+/* Vídeo do cérebro: o fundo escuro some sobre o céu (screen) e as bordas do quadro se apagam. */
+.brain-video { mix-blend-mode: screen; -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); }

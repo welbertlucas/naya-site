@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { type Moment, MOMENTS } from "@/content";
+import { Sky } from "@/components/sky";
+import { setSkyMinute, skyAt } from "@/lib/sky";
 
 // O relógio do dia: fica fixo ao lado do texto, mostra a hora do momento que está no meio da tela e muda o "tempo" (cores e posição do sol) do site todo.
 // Decorativo para leitores de tela: cada seção traz a hora no próprio título, e a lista de momentos é uma navegação comum por links.
@@ -39,9 +41,16 @@ export function DayClock({ moments = MOMENTS }: { moments?: Moment[] }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, moments]);
 
+  // O céu acompanha a hora mostrada, quadro a quadro: a luz e as cores passam de uma hora para a outra.
+  useEffect(() => {
+    const root = document.documentElement.style;
+    for (const [k, v] of Object.entries(skyAt(shown))) root.setProperty(k, v);
+    setSkyMinute(shown);
+  }, [shown]);
+
   return (
     <>
-      <div className="sun" aria-hidden />
+      <Sky />
       <aside className="fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-4 border-b border-line bg-ground/85 px-5 py-2.5 backdrop-blur lg:inset-y-0 lg:right-auto lg:w-72 lg:flex-col lg:items-start lg:justify-between lg:border-b-0 lg:border-r lg:bg-transparent lg:px-8 lg:py-9 lg:backdrop-blur-none">
         <a href="#madrugada" className="flex items-center gap-2" aria-label="Naya.ia, ir ao início">
           {/* eslint-disable-next-line @next/next/no-img-element */}
