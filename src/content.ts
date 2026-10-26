@@ -1,5 +1,5 @@
 // Conteúdo do site (www.naya.ia.br). Tudo que aparece aqui precisa ser verdade no produto de hoje (docs/AUDITORIA_FUNCIONAL_NAYA.md, no repositório do sistema):
-// WhatsApp é o canal principal; Instagram ainda está em validação; o piloto não cobra. Exemplos de conversa são identificados como exemplo na tela.
+// Atende pelo WhatsApp e pelo Instagram (validado com a Meta em 26/10/2026); o piloto não cobra. Exemplos de conversa são identificados como exemplo na tela.
 
 export const APP = "https://app.naya.ia.br";
 
@@ -26,7 +26,7 @@ export type MapItem = { t: string; x: number; y: number };
 export type MapGroup = { id: string; title: string; href: string; x: number; y: number; items: MapItem[] };
 export const MAP: MapGroup[] = [
   { id: "atende", title: "Atende", href: "#madrugada", x: 25, y: 20, items: [
-    { t: "WhatsApp", x: 8, y: 9 }, { t: "Português, inglês e espanhol", x: 34, y: 6 }, { t: "Entende e responde áudio", x: 7, y: 33 }, { t: "Instagram (em validação)", x: 38, y: 33 },
+    { t: "WhatsApp", x: 8, y: 9 }, { t: "Português, inglês e espanhol", x: 34, y: 6 }, { t: "Entende e responde áudio", x: 7, y: 33 }, { t: "Instagram", x: 38, y: 33 },
   ] },
   { id: "aprende", title: "Aprende o negócio", href: "#conhecimento", x: 75, y: 20, items: [
     { t: "Serviços e preços", x: 91, y: 8 }, { t: "Horários", x: 62, y: 7 }, { t: "Modalidades e grade de aulas", x: 90, y: 33 }, { t: "Você aprova o que ela sabe", x: 62, y: 33 },

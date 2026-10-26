@@ -48,7 +48,7 @@ export default function Home() {
           </div>
           <LiveTranscript lines={HERO} />
           <p className="max-w-[34rem] text-sm text-muted">
-            Responde em português, inglês e espanhol, entende áudio e responde em áudio. Hoje atende pelo WhatsApp; o Instagram está em validação. Em piloto, sem cobrança.
+            Responde em português, inglês e espanhol, entende áudio e responde em áudio. Atende pelo WhatsApp e pelo Instagram. Em piloto, sem cobrança.
           </p>
         </section>
 
