@@ -3,9 +3,8 @@
 
 export const APP = "https://app.naya.ia.br";
 
-// Contato do piloto e de privacidade, definido pelo dono em 26/10/2026. Telefone e WhatsApp ficam de fora de propósito.
+// Contato do site e de privacidade, definido pelo dono em 26/10/2026. Telefone e WhatsApp ficam de fora de propósito.
 export const CONTACT_EMAIL = "dev@naya.ia.br";
-export const pilotHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Quero participar do piloto da Naya")}`;
 
 export type Tempo = "noite" | "manha" | "dia" | "tarde" | "entardecer";
 export type Moment = { id: string; time: string; label: string; tempo: Tempo };

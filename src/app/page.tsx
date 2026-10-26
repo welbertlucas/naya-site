@@ -2,7 +2,7 @@ import { DayClock } from "@/components/day-clock";
 import { LiveTranscript } from "@/components/live-transcript";
 import { type Line, Transcript } from "@/components/transcript";
 import Link from "next/link";
-import { APP, CONTACT_EMAIL, MOMENTS, pilotHref, SEGMENTS } from "@/content";
+import { APP, CONTACT_EMAIL, MOMENTS, SEGMENTS } from "@/content";
 
 // Site da Naya (www.naya.ia.br): a página é um dia de 24 horas. Cada seção é um momento (relógio e cores mudam ao rolar). Só afirma o que o produto faz hoje.
 const HERO: Line[] = [
@@ -117,7 +117,6 @@ export default function Home() {
           <p className={body}>Converse com a Naya agora e veja como ela responde. Estamos abrindo o piloto para poucos negócios, sem cobrança durante essa fase.</p>
           <div className="flex flex-wrap gap-3">
             <a href={`${APP}/demo`} className={`${btn} bg-accent text-on-accent hover:opacity-90`}>Conversar com a Naya</a>
-            <a href={pilotHref} className={`${btn} border border-line hover:border-accent`}>Participar do piloto</a>
           </div>
           <footer className="mt-24 flex max-w-xl flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-muted">
             <span>© {new Date().getFullYear()} Naya.ia</span>
