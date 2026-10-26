@@ -10,7 +10,9 @@ npm install
 npm run dev
 ```
 
-## Conteúdo e contato do piloto
+## Conteúdo e contato
 - O texto e a lista de momentos do dia ficam em `src/content.ts` e `src/app/page.tsx`. **Só entra o que o produto faz hoje** (conferir em `docs/AUDITORIA_FUNCIONAL_NAYA.md` do repositório do sistema).
-- O botão "Participar do piloto" só aparece se houver contato: defina `NEXT_PUBLIC_CONTACT_WHATSAPP` (só dígitos com DDI, ex.: `5527999999999`) ou `NEXT_PUBLIC_CONTACT_EMAIL` na Vercel. Sem valor, o site não inventa canal.
+- Contato do piloto e de privacidade: **dev@naya.ia.br** (`src/content.ts`). Telefone e WhatsApp ficam de fora, por decisão do dono.
+- `/privacidade` é do próprio site e **repete a política do sistema** (a Meta exige a do sistema para WhatsApp e Instagram, inclusive a âncora `#exclusao`). Se uma mudar, a outra muda junto: a fonte é `src/app/privacidade/page.tsx` do repositório do sistema.
+- A imagem de compartilhamento é a própria logo (`src/app/opengraph-image.tsx`, gerada no build).
 - Fontes: Bricolage Grotesque (títulos e relógio) e Newsreader (texto). Itálico da Newsreader não é usado: o build com Turbopack falha ao baixá-lo.

@@ -3,12 +3,9 @@
 
 export const APP = "https://app.naya.ia.br";
 
-// Contato do piloto: o dono ainda não definiu o canal. Sem valor, o botão "Participar do piloto" não aparece (o site não inventa e-mail nem número).
-export const CONTACT = {
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? null,
-  whatsapp: process.env.NEXT_PUBLIC_CONTACT_WHATSAPP ?? null, // só dígitos com DDI, ex.: 5527999999999
-};
-export const contactHref = () => (CONTACT.whatsapp ? `https://wa.me/${CONTACT.whatsapp}` : CONTACT.email ? `mailto:${CONTACT.email}` : null);
+// Contato do piloto e de privacidade, definido pelo dono em 26/10/2026. Telefone e WhatsApp ficam de fora de propósito.
+export const CONTACT_EMAIL = "dev@naya.ia.br";
+export const pilotHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Quero participar do piloto da Naya")}`;
 
 export type Tempo = "noite" | "manha" | "dia" | "tarde" | "entardecer";
 export type Moment = { id: string; time: string; label: string; tempo: Tempo };

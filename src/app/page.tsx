@@ -1,7 +1,8 @@
 import { DayClock } from "@/components/day-clock";
 import { LiveTranscript } from "@/components/live-transcript";
 import { type Line, Transcript } from "@/components/transcript";
-import { APP, contactHref, MOMENTS, SEGMENTS } from "@/content";
+import Link from "next/link";
+import { APP, CONTACT_EMAIL, MOMENTS, pilotHref, SEGMENTS } from "@/content";
 
 // Site da Naya (www.naya.ia.br): a página é um dia de 24 horas. Cada seção é um momento (relógio e cores mudam ao rolar). Só afirma o que o produto faz hoje.
 const HERO: Line[] = [
@@ -30,7 +31,6 @@ const section = "relative z-10 flex min-h-[85vh] flex-col justify-center gap-7 p
 const btn = "display inline-flex items-center rounded-xl px-6 py-3.5 text-base font-semibold";
 
 export default function Home() {
-  const contact = contactHref();
   const m = Object.fromEntries(MOMENTS.map((x) => [x.id, x.time]));
   return (
     <>
@@ -117,11 +117,12 @@ export default function Home() {
           <p className={body}>Converse com a Naya agora e veja como ela responde. Estamos abrindo o piloto para poucos negócios, sem cobrança durante essa fase.</p>
           <div className="flex flex-wrap gap-3">
             <a href={`${APP}/demo`} className={`${btn} bg-accent text-on-accent hover:opacity-90`}>Conversar com a Naya</a>
-            {contact && <a href={contact} className={`${btn} border border-line hover:border-accent`}>Participar do piloto</a>}
+            <a href={pilotHref} className={`${btn} border border-line hover:border-accent`}>Participar do piloto</a>
           </div>
           <footer className="mt-24 flex max-w-xl flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-muted">
             <span>© {new Date().getFullYear()} Naya.ia</span>
-            <a href={`${APP}/privacidade`} className="underline-offset-4 hover:text-ink hover:underline">Privacidade</a>
+            <Link href="/privacidade" className="underline-offset-4 hover:text-ink hover:underline">Privacidade</Link>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="underline-offset-4 hover:text-ink hover:underline">{CONTACT_EMAIL}</a>
             <a href={`${APP}/login`} className="underline-offset-4 hover:text-ink hover:underline">Entrar</a>
           </footer>
         </section>

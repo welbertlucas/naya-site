@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: { type: "website", locale: "pt_BR", siteName: "Naya.ia", title: "Naya.ia: a atendente de IA do seu negócio", description: DESCRIPTION, url: "https://www.naya.ia.br" },
-  twitter: { card: "summary", title: "Naya.ia: a atendente de IA do seu negócio", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "Naya.ia: a atendente de IA do seu negócio", description: DESCRIPTION },
 };
 export const viewport: Viewport = { themeColor: "#12123a", colorScheme: "dark light" };
 
@@ -24,6 +24,7 @@ const JSON_LD = {
   url: "https://www.naya.ia.br",
   logo: "https://www.naya.ia.br/naya-mark.png",
   description: DESCRIPTION,
+  email: "dev@naya.ia.br",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
