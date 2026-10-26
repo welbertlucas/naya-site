@@ -61,7 +61,7 @@ export function NayaMap() {
   );
 
   return (
-    <div ref={ref} data-live={live || undefined} className="naya-map relative w-full max-w-5xl md:aspect-[16/11]">
+    <div ref={ref} data-live={live || undefined} className="naya-map relative mx-auto w-full max-w-5xl md:aspect-[16/11]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         data-n="c"
@@ -73,7 +73,7 @@ export function NayaMap() {
         className="relative z-10 mx-auto w-64 md:absolute md:left-[var(--x)] md:top-[var(--y)] md:w-[30%] md:-translate-x-1/2 md:-translate-y-1/2"
       />
 
-      <ol className="mt-10 flex flex-col gap-8 md:mt-0 md:block">
+      <ol className="mt-10 flex flex-col gap-8 text-center md:mt-0 md:block">
         {MAP.map((g, gi) => (
           <li key={g.id} className="map-group group" style={{ "--d": `${gi * 0.18}s` } as React.CSSProperties}>
             <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden h-full w-full md:block">
@@ -88,7 +88,7 @@ export function NayaMap() {
             >
               {g.title}
             </a>
-            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[0.95rem] text-muted md:mt-0 md:block">
+            <ul className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[0.95rem] text-muted md:mt-0 md:block">
               {g.items.map((it, i) => (
                 <li
                   key={it.t}
