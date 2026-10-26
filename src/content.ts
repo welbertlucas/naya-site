@@ -18,13 +18,5 @@ export const MOMENTS: Moment[] = [
   { id: "gente", time: "12:40", label: "Chama a equipe", tempo: "dia" },
   { id: "retorno", time: "16:00", label: "Volta a falar", tempo: "tarde" },
   { id: "satisfacao", time: "19:30", label: "Pergunta como foi", tempo: "entardecer" },
-  { id: "segmentos", time: "21:30", label: "Para quem é", tempo: "noite" },
   { id: "fim", time: "23:50", label: "Fale com a Naya", tempo: "noite" },
-];
-
-export const SEGMENTS = [
-  { name: "Clínicas", text: "Dúvidas sobre procedimentos, preparo e retorno, sem prometer o que só a equipe pode dizer." },
-  { name: "Estéticas e salões", text: "Serviços, preços e horários na hora, e quem pediu valor volta para a conversa." },
-  { name: "Academias e estúdios", text: "Planos, modalidades, horários e regras da casa, com o tom da sua academia." },
-  { name: "Pousadas", text: "Perguntas sobre estadia e regras respondidas à noite, quando o cliente decide." },
 ];

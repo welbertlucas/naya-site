@@ -2,12 +2,12 @@ import { DayClock } from "@/components/day-clock";
 import { LiveTranscript } from "@/components/live-transcript";
 import { type Line, Transcript } from "@/components/transcript";
 import Link from "next/link";
-import { APP, CONTACT_EMAIL, MOMENTS, SEGMENTS } from "@/content";
+import { APP, CONTACT_EMAIL, MOMENTS } from "@/content";
 
 // Site da Naya (www.naya.ia.br): a página é um dia de 24 horas. Cada seção é um momento (relógio e cores mudam ao rolar). Só afirma o que o produto faz hoje.
 const HERO: Line[] = [
-  { at: "03:12", who: "cliente", text: "Oi, o plano mensal ainda está em promoção?" },
-  { at: "03:12", who: "naya", text: "Oi! Está, sim. Posso te contar o que está incluso e como é a matrícula?" },
+  { at: "03:12", who: "cliente", text: "Oi, vocês atendem aos sábados?" },
+  { at: "03:12", who: "naya", text: "Oi! Atendemos, sim, das 8h às 14h. Quer que eu te mostre os horários livres?" },
 ];
 const AGENDA: Line[] = [
   { at: "10:58", who: "cliente", text: "Tem horário amanhã de manhã?" },
@@ -16,13 +16,13 @@ const AGENDA: Line[] = [
   { at: "10:59", who: "naya", text: "Combinado: amanhã, 10h30. Eu te lembro um pouco antes." },
 ];
 const GENTE: Line[] = [
-  { at: "12:38", who: "cliente", text: "Posso começar a treinar com uma dor no joelho?" },
-  { at: "12:38", who: "naya", text: "Essa pergunta é para a nossa equipe. Vou chamar alguém para falar com você agora." },
-  { at: "12:41", who: "equipe", text: "Oi! Aqui é a Marina, da recepção. Me conta como está o joelho." },
+  { at: "12:38", who: "cliente", text: "Dá para ter um desconto maior?" },
+  { at: "12:38", who: "naya", text: "Desconto é uma decisão da nossa equipe. Vou chamar alguém para falar com você agora." },
+  { at: "12:41", who: "equipe", text: "Oi! Aqui é a Marina. Vi a sua conversa e já te ajudo com isso." },
 ];
 const RETORNO: Line[] = [
-  { at: "16:00", who: "naya", text: "Oi, Carla! Ontem você perguntou do plano mensal. Ficou alguma dúvida?" },
-  { at: "16:07", who: "cliente", text: "Ficou, sim: tem fidelidade?" },
+  { at: "16:00", who: "naya", text: "Oi, Carla! Ontem você perguntou o valor do atendimento. Ficou alguma dúvida?" },
+  { at: "16:07", who: "cliente", text: "Ficou, sim: vocês parcelam?" },
 ];
 
 const h2 = "display max-w-[18ch] text-[clamp(2.125rem,4.4vw,3.5rem)] font-bold leading-[1.02]";
@@ -42,7 +42,7 @@ export default function Home() {
             <span className="sr-only">{m.madrugada}. </span>O cliente pergunta às 3h12. A Naya responde.
           </h1>
           <p className={`${body} text-muted`}>
-            A atendente de IA para clínicas, estéticas, academias, salões e pousadas. Ela responde no WhatsApp com o que você ensinou, agenda, lembra e volta a falar com quem sumiu.
+            A atendente de IA do seu negócio. Ela responde no WhatsApp com o que você ensinou, agenda, lembra e volta a falar com quem sumiu.
           </p>
           <div className="flex flex-wrap gap-3">
             <a href={`${APP}/demo`} className={`${btn} bg-accent text-on-accent hover:opacity-90`}>Conversar com a Naya</a>
@@ -65,10 +65,10 @@ export default function Home() {
         <section id="conhecimento" aria-labelledby="t-conhecimento" className={section}>
           <h2 id="t-conhecimento" className={h2}><span className="sr-only">{m.conhecimento}. </span>Ela aprende o seu negócio. Você aprova o que ela sabe.</h2>
           <p className={body}>
-            Você responde a perguntas sobre planos, regras, horários e jeito de falar. A Naya organiza o que você escreveu, e nada entra no que ela sabe sem a sua revisão. Começamos pelas academias, com um roteiro de perguntas feito para elas.
+            Você responde a perguntas sobre serviços, preços, regras, horários e jeito de falar. A Naya organiza o que você escreveu, e nada entra no que ela sabe sem a sua revisão.
           </p>
           <p className={body}>
-            Horários, modalidades e serviços ficam em quadros que você atualiza em um minuto. Mudou a aula de dia? Edite o quadro, e a Naya passa a responder o horário novo.
+            Horários e serviços ficam em quadros que você atualiza em um minuto. Mudou o horário? Edite o quadro, e a Naya passa a responder o horário novo.
           </p>
         </section>
 
@@ -98,18 +98,6 @@ export default function Home() {
         <section id="satisfacao" aria-labelledby="t-satisfacao" className={section}>
           <h2 id="t-satisfacao" className={h2}><span className="sr-only">{m.satisfacao}. </span>Depois do atendimento, pergunta como foi.</h2>
           <p className={body}>A pesquisa de satisfação sai sozinha depois do atendimento, e as notas chegam ao painel para você acompanhar.</p>
-        </section>
-
-        <section id="segmentos" aria-labelledby="t-segmentos" className={section}>
-          <h2 id="t-segmentos" className={h2}><span className="sr-only">{m.segmentos}. </span>Feita para negócios que vivem de atendimento.</h2>
-          <dl className="flex max-w-xl flex-col divide-y divide-line border-y border-line">
-            {SEGMENTS.map((s) => (
-              <div key={s.name} className="grid gap-1 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
-                <dt className="display text-lg font-semibold">{s.name}</dt>
-                <dd className="text-[1.0625rem] leading-relaxed text-muted">{s.text}</dd>
-              </div>
-            ))}
-          </dl>
         </section>
 
         <section id="fim" aria-labelledby="t-fim" className={`${section} min-h-[90vh]`}>

@@ -5,7 +5,7 @@ import { APP, CONTACT_EMAIL } from "@/content";
 export const metadata: Metadata = { title: "Política de privacidade", description: "Como o site da Naya.ia e a Naya tratam dados pessoais.", alternates: { canonical: "/privacidade" } };
 
 // Esta página tem duas partes. A primeira é deste site. A segunda REPETE a política do sistema (app.naya.ia.br/privacidade), que a Meta exige para o WhatsApp e o Instagram: o texto e o
-// âncora #exclusao são os mesmos. Se uma mudar, a outra muda junto (a fonte é src/app/privacidade/page.tsx do repositório do sistema).
+// âncora #exclusao são os mesmos. Exceção: aqui "Quem somos" não lista segmentos (o dono pediu para o site não citar nenhum); a política do sistema ainda os lista, e vale alinhar. Se uma mudar, a outra muda junto (a fonte é src/app/privacidade/page.tsx do repositório do sistema).
 const UPDATED = "26 de outubro de 2026";
 
 type Section = { id?: string; title: string; body: string[] };
@@ -25,7 +25,7 @@ const SISTEMA: Section[] = [
   {
     title: "Quem somos",
     body: [
-      "A Naya.ia é uma atendente de inteligência artificial usada por negócios de serviço (clínicas, estéticas, academias, salões, pousadas) para responder os clientes pelo WhatsApp e Instagram.",
+      "A Naya.ia é uma atendente de inteligência artificial usada por negócios de serviço para responder os clientes pelo WhatsApp e Instagram.",
       "Quando você conversa com uma empresa que usa a Naya.ia, essa empresa é a responsável pelos seus dados (controladora, pela LGPD). A Naya.ia trata os dados em nome dela (operadora), só para fazer o atendimento.",
     ],
   },

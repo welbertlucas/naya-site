@@ -5,7 +5,7 @@ import "./globals.css";
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], weight: ["500", "600", "700", "800"] });
 const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"], weight: ["400", "500"] });
 
-const DESCRIPTION = "A Naya é a atendente de IA que responde no WhatsApp com o que você ensinou, agenda, lembra e volta a falar com quem sumiu. Para clínicas, estéticas, academias, salões e pousadas.";
+const DESCRIPTION = "A Naya é a atendente de IA que responde no WhatsApp com o que você ensinou, agenda, lembra e volta a falar com quem sumiu.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.naya.ia.br"),
