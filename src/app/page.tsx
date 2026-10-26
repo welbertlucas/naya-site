@@ -110,9 +110,7 @@ export default function Home() {
             </p>
             <p className="text-[1.0625rem] leading-[1.65]">
               Nossa abordagem considera boas práticas internacionais de gestão da privacidade, tendo como referência a ISO/IEC 27701, padrão voltado à gestão de informações de privacidade.
-            </p>
-            <p className="text-[1.0625rem] leading-[1.65]">Compromisso com a transparência, a segurança e a evolução contínua dos nossos controles.</p>
-          </aside>
+            </p>          </aside>
           <footer className="mt-16 flex max-w-xl flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-muted">
             <span>© {new Date().getFullYear()} Naya.ia</span>
             <Link href="/privacidade" className="underline-offset-4 hover:text-ink hover:underline">Privacidade</Link>
