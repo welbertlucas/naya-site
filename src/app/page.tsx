@@ -7,13 +7,7 @@ import { APP, CONTACT_EMAIL, MOMENTS } from "@/content";
 // Site da Naya (www.naya.ia.br): a página é um dia de 24 horas. Cada seção é um momento (relógio e cores mudam ao rolar). Só afirma o que o produto faz hoje.
 const HERO: Line[] = [
   { at: "03:12", who: "cliente", text: "Oi, vocês atendem aos sábados?" },
-  { at: "03:12", who: "naya", text: "Oi! Atendemos, sim, das 8h às 14h. Quer que eu te mostre os horários livres?" },
-];
-const AGENDA: Line[] = [
-  { at: "10:58", who: "cliente", text: "Tem horário amanhã de manhã?" },
-  { at: "10:58", who: "naya", text: "Tenho 9h, 10h30 e 11h. Qual fica melhor para você?" },
-  { at: "10:59", who: "cliente", text: "10h30." },
-  { at: "10:59", who: "naya", text: "Combinado: amanhã, 10h30. Eu te lembro um pouco antes." },
+  { at: "03:12", who: "naya", text: "Oi! Atendemos, sim, das 8h às 14h. Posso ajudar com mais alguma coisa?" },
 ];
 const GENTE: Line[] = [
   { at: "12:38", who: "cliente", text: "Dá para ter um desconto maior?" },
@@ -42,7 +36,7 @@ export default function Home() {
             <span className="sr-only">{m.madrugada}. </span>O cliente pergunta às 3h12. A Naya responde.
           </h1>
           <p className={`${body} text-muted`}>
-            A atendente de IA do seu negócio. Ela responde no WhatsApp com o que você ensinou, agenda, lembra e volta a falar com quem sumiu.
+            A atendente de IA do seu negócio. Ela responde no WhatsApp com o que o Cérebro da Naya aprendeu, qualifica leads, faz follow-up e volta a falar com quem sumiu. Tudo isso enquanto você e sua equipe dormem.
           </p>
           <div className="flex flex-wrap gap-3">
             <a href={`${APP}/demo`} className={`${btn} bg-accent text-on-accent hover:opacity-90`}>Conversar com a Naya</a>
@@ -50,14 +44,14 @@ export default function Home() {
           </div>
           <LiveTranscript lines={HERO} />
           <p className="max-w-[34rem] text-sm text-muted">
-            Responde em português, inglês e espanhol, e entende áudio. Hoje atende pelo WhatsApp; o Instagram está em validação. Em piloto, sem cobrança.
+            Responde em português, inglês e espanhol, entende áudio e responde em áudio. Hoje atende pelo WhatsApp; o Instagram está em validação. Em piloto, sem cobrança.
           </p>
         </section>
 
         <section id="resumo" aria-labelledby="t-resumo" className={section}>
           <h2 id="t-resumo" className={h2}><span className="sr-only">{m.resumo}. </span>Você acorda e o dia já está resumido.</h2>
           <p className={body}>
-            No horário que você escolher, por padrão às 8h, chega um e-mail com as conversas da noite, os agendamentos, os novos contatos e quem ainda espera uma resposta sua.
+            No horário que você escolher, por padrão às 8h, chega um e-mail com as conversas da noite, os novos contatos e quem espera resposta.
           </p>
           <p className={`${body} text-muted`}>Você abre o painel só para o que precisa de gente. O resto a Naya já tratou.</p>
         </section>
@@ -70,12 +64,6 @@ export default function Home() {
           <p className={body}>
             Horários e serviços ficam em quadros que você atualiza em um minuto. Mudou o horário? Edite o quadro, e a Naya passa a responder o horário novo.
           </p>
-        </section>
-
-        <section id="agenda" aria-labelledby="t-agenda" className={section}>
-          <h2 id="t-agenda" className={h2}><span className="sr-only">{m.agenda}. </span>Mostra o horário livre, confirma e lembra.</h2>
-          <p className={body}>Quem quer marcar escolhe o horário na própria conversa. Antes do atendimento, a Naya manda o lembrete.</p>
-          <Transcript lines={AGENDA} />
         </section>
 
         <section id="gente" aria-labelledby="t-gente" className={section}>

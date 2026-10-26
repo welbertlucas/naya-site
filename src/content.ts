@@ -14,7 +14,6 @@ export const MOMENTS: Moment[] = [
   { id: "madrugada", time: "03:12", label: "Responde na hora", tempo: "noite" },
   { id: "resumo", time: "08:00", label: "O dia já resumido", tempo: "manha" },
   { id: "conhecimento", time: "09:30", label: "Aprende o seu negócio", tempo: "dia" },
-  { id: "agenda", time: "11:00", label: "Agenda e lembra", tempo: "dia" },
   { id: "gente", time: "12:40", label: "Chama a equipe", tempo: "dia" },
   { id: "retorno", time: "16:00", label: "Volta a falar", tempo: "tarde" },
   { id: "satisfacao", time: "19:30", label: "Pergunta como foi", tempo: "entardecer" },
