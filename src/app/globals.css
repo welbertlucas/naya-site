@@ -1,26 +1,53 @@
 @import "tailwindcss";
 
-/* Mesmos tokens visuais do app (neutro, sem roxo). */
-@theme {
-  --color-ground: #f6f6f7;
-  --color-surface: #ffffff;
-  --color-ink: #191a1f;
-  --color-muted: #6b7280;
-  --color-line: #e3e4e7;
-  --color-accent: #52525b;
-  --color-accent-soft: #f0f0f2;
-  --color-icon: #3b5bdb;
+/* O site é um dia de 24 horas: cada momento da página tem um "tempo" (noite, manhã, dia, tarde, entardecer) e o fundo, o texto e o acento mudam com ele.
+   Todos os pares texto/fundo passam de 4,5:1. Paleta da família do logo (azul-violeta); nada de creme nem de preto com acento ácido. */
+:root {
+  --bg: #12123a; --ink: #f2f3ff; --muted: #b3b6e6; --line: #33337a; --accent: #9a93ff; --on-accent: #12123a;
+  --sun-x: 78vw; --sun-y: 14vh; --sun-size: 9rem; --sun-a: #dfe3ff; --sun-b: #8f9cff; --sun-glow: 0.35;
+}
+[data-tempo="noite"] { --bg: #12123a; --ink: #f2f3ff; --muted: #b3b6e6; --line: #33337a; --accent: #9a93ff; --on-accent: #12123a; --sun-x: 89vw; --sun-y: 13vh; --sun-size: 7rem; --sun-a: #e8ebff; --sun-b: #a3acff; --sun-glow: 0.3; }
+[data-tempo="manha"] { --bg: #e6e9ff; --ink: #14143a; --muted: #484b84; --line: #c3c9f6; --accent: #4f46e5; --on-accent: #ffffff; --sun-x: 90vw; --sun-y: 78vh; --sun-size: 10rem; --sun-a: #ffffff; --sun-b: #9fb0ff; --sun-glow: 0.55; }
+[data-tempo="dia"] { --bg: #f7f8ff; --ink: #14143a; --muted: #4e5189; --line: #d8dcfa; --accent: #4338ca; --on-accent: #ffffff; --sun-x: 90vw; --sun-y: 11vh; --sun-size: 6rem; --sun-a: #ffffff; --sun-b: #8f9cff; --sun-glow: 0.5; }
+[data-tempo="tarde"] { --bg: #dcd7ff; --ink: #1b1646; --muted: #51468d; --line: #bbb2f0; --accent: #4c2fd1; --on-accent: #ffffff; --sun-x: 90vw; --sun-y: 46vh; --sun-size: 9rem; --sun-a: #f3f0ff; --sun-b: #8b79f5; --sun-glow: 0.5; }
+[data-tempo="entardecer"] { --bg: #3a2d8f; --ink: #f6f4ff; --muted: #d2ccfb; --line: #5b4db9; --accent: #c9c2ff; --on-accent: #231a66; --sun-x: 88vw; --sun-y: 76vh; --sun-size: 12rem; --sun-a: #e9e4ff; --sun-b: #7f6df0; --sun-glow: 0.6; }
 
-  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
-  --font-display: var(--font-familjen), var(--font-plex-sans), sans-serif;
+@theme inline {
+  --color-ground: var(--bg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
 }
 
+html { scroll-behavior: smooth; }
 body {
-  background: var(--color-ground);
-  color: var(--color-ink);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-newsreader), Georgia, serif;
+  transition: background-color 1.2s ease, color 1.2s ease;
+}
+/* Em tela estreita o texto ocupa a largura toda: o sol fica menor e mais discreto para não competir com o título. */
+@media (max-width: 1023px) { .sun { --sun-scale: 0.55; opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body, .sun { transition: none !important; }
 }
 
-:where(a, button):focus-visible {
-  outline: 2px solid var(--color-icon);
-  outline-offset: 2px;
+/* O círculo do logo vira lua e sol: muda de lugar e de cor a cada tempo do dia. */
+.sun {
+  position: fixed; z-index: 0; pointer-events: none;
+  left: var(--sun-x); top: var(--sun-y); width: calc(var(--sun-size) * var(--sun-scale, 1)); height: calc(var(--sun-size) * var(--sun-scale, 1)); translate: -50% -50%;
+  border-radius: 9999px; opacity: 0.72; background: radial-gradient(circle at 35% 30%, var(--sun-a), var(--sun-b) 70%);
+  box-shadow: 0 0 calc(var(--sun-size) * 0.9) calc(var(--sun-size) * 0.25) color-mix(in srgb, var(--sun-b) calc(var(--sun-glow) * 100%), transparent);
+  transition: left 1.4s cubic-bezier(.3,.7,.2,1), top 1.4s cubic-bezier(.3,.7,.2,1), width 1.4s ease, height 1.4s ease, box-shadow 1.4s ease;
 }
+
+:where(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--accent); color: var(--on-accent); }
+
+.display { font-family: var(--font-bricolage), system-ui, sans-serif; letter-spacing: -0.03em; font-variation-settings: "wdth" 100; }
+.tabular { font-variant-numeric: tabular-nums; }
