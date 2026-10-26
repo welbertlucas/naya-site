@@ -44,8 +44,7 @@ export default function Home() {
             A atendente de IA do seu negócio. Ela responde no WhatsApp com o que o Cérebro da Naya aprendeu, qualifica leads, faz follow-up e volta a falar com quem sumiu. Tudo isso enquanto você e sua equipe dormem.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href={`${APP}/demo`} className={`${btn} bg-accent text-on-accent hover:opacity-90`}>Conversar com a Naya</a>
-            <a href="#resumo" className={`${btn} border border-line hover:border-accent`}>Ver um dia inteiro</a>
+            <a href={`${APP}/login`} className={`${btn} bg-accent text-on-accent hover:opacity-90`}>Entrar</a>
           </div>
           <LiveTranscript lines={HERO} />
           <p className="max-w-[34rem] text-sm text-muted">
@@ -102,10 +101,7 @@ export default function Home() {
 
         <section id="fim" aria-labelledby="t-fim" className={`${section} min-h-[90vh]`}>
           <h2 id="t-fim" className="display max-w-[14ch] text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[0.98]"><span className="sr-only">{m.fim}. </span>Amanhã, às 3h12, ela está lá de novo.</h2>
-          <p className={body}>Converse com a Naya agora e veja como ela responde. Estamos abrindo o piloto para poucos negócios, sem cobrança durante essa fase.</p>
-          <div className="flex flex-wrap gap-3">
-            <a href={`${APP}/demo`} className={`${btn} bg-accent text-on-accent hover:opacity-90`}>Conversar com a Naya</a>
-          </div>
+          <p className={body}>Estamos abrindo o piloto para poucos negócios, sem cobrança durante essa fase.</p>
           <aside aria-labelledby="t-privacidade" className="mt-16 flex max-w-xl flex-col gap-4 border-t border-line pt-8">
             <h3 id="t-privacidade" className="display text-2xl font-bold leading-tight">Privacidade e proteção de dados</h3>
             <p className="display text-lg font-semibold leading-snug">Segurança e privacidade como parte da nossa tecnologia.</p>
