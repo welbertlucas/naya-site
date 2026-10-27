@@ -1,5 +1,5 @@
 // Conteúdo do site (www.naya.ia.br). Tudo que aparece aqui precisa ser verdade no produto de hoje (docs/AUDITORIA_FUNCIONAL_NAYA.md, no repositório do sistema):
-// Atende pelo WhatsApp e pelo Instagram (validado com a Meta em 26/10/2026); o piloto não cobra. Exemplos de conversa são identificados como exemplo na tela.
+// Atende pelo WhatsApp e pelo Instagram (validado com a Meta em 26/10/2026). Piloto e preço ficam fora do site: são assunto da proposta comercial. Exemplos de conversa são identificados como exemplo na tela.
 
 export const APP = "https://app.naya.ia.br";
 
