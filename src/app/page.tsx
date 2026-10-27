@@ -48,7 +48,7 @@ export default function Home() {
           </div>
           <LiveTranscript lines={HERO} />
           <p className="max-w-[34rem] text-sm text-muted">
-            Responde em português, inglês e espanhol, entende áudio e responde em áudio. Atende pelo WhatsApp e pelo Instagram. Em piloto, sem cobrança.
+            Responde em português, inglês e espanhol, entende áudio e responde em áudio. Atende pelo WhatsApp e pelo Instagram.
           </p>
         </section>
 
@@ -103,7 +103,6 @@ export default function Home() {
 
         <section id="fim" aria-labelledby="t-fim" className={`${section} min-h-[90vh]`}>
           <h2 id="t-fim" className="display max-w-[14ch] text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[0.98]"><span className="sr-only">{m.fim}. </span>Amanhã, às 3h12, ela está lá de novo.</h2>
-          <p className={body}>Estamos abrindo o piloto para poucos negócios, sem cobrança durante essa fase.</p>
           <aside aria-labelledby="t-privacidade" className="mt-16 flex max-w-xl flex-col gap-4 border-t border-line pt-8">
             <h3 id="t-privacidade" className="display text-2xl font-bold leading-tight">Privacidade e proteção de dados</h3>
             <p className="display text-lg font-semibold leading-snug">Segurança e privacidade como parte da nossa tecnologia.</p>
