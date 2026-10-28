@@ -54,7 +54,7 @@ export default function Home() {
 
         <section id="naya" aria-labelledby="t-naya" className={`${section} gap-10`}>
           {/* Centralizado, como o título das mãos: o mapa é simétrico em volta da marca. */}
-          <h2 id="t-naya" className={`${h2} mx-auto max-w-[22ch] text-center`}><span className="sr-only">{m.naya}. </span>Uma atendente. Tudo o que ela faz, conectado.</h2>
+          <h2 id="t-naya" className={`${h2} mx-auto max-w-[22ch] text-center`}><span className="sr-only">{m.naya}. </span>Todo o seu atendimento, conectado ao Cérebro da Naya.</h2>
           <NayaMap />
         </section>
 
@@ -77,9 +77,8 @@ export default function Home() {
         </section>
 
         <section id="gente" aria-labelledby="t-gente" className={section}>
-          {/* Centralizado: fica no eixo das mãos, que ocupam a largura toda logo abaixo. */}
-          <h2 id="t-gente" className={`${h2} mx-auto max-w-[22ch] text-center`}><span className="sr-only">{m.gente}. </span>Quando o assunto exige cuidado humano, a Naya chama uma pessoa.</h2>
-          <HandsScroll />
+          {/* O título fica preso junto com as mãos (centralizado, no eixo delas) e só sobe depois de as mãos terminarem de se aproximar. */}
+          <HandsScroll heading={<h2 id="t-gente" className={`${h2} mx-auto max-w-[22ch] text-center`}><span className="sr-only">{m.gente}. </span>Quando o assunto exige cuidado humano, a Naya chama uma pessoa.</h2>} />
           <Transcript lines={GENTE} />
           <ul className={`${body} flex flex-col gap-3`}>
             <li>Se perguntarem, ela diz que é uma IA.</li>
