@@ -77,9 +77,8 @@ export default function Home() {
         </section>
 
         <section id="gente" aria-labelledby="t-gente" className={section}>
-          {/* Centralizado: fica no eixo das mãos, que ocupam a largura toda logo abaixo. */}
-          <h2 id="t-gente" className={`${h2} mx-auto max-w-[22ch] text-center`}><span className="sr-only">{m.gente}. </span>Quando o assunto exige cuidado humano, a Naya chama uma pessoa.</h2>
-          <HandsScroll />
+          {/* O título fica preso junto com as mãos (centralizado, no eixo delas) e só sobe depois de as mãos terminarem de se aproximar. */}
+          <HandsScroll heading={<h2 id="t-gente" className={`${h2} mx-auto max-w-[22ch] text-center`}><span className="sr-only">{m.gente}. </span>Quando o assunto exige cuidado humano, a Naya chama uma pessoa.</h2>} />
           <Transcript lines={GENTE} />
           <ul className={`${body} flex flex-col gap-3`}>
             <li>Se perguntarem, ela diz que é uma IA.</li>
