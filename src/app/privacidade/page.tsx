@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Política de privacidade", descripti
 
 // Esta página tem duas partes. A primeira é deste site. A segunda REPETE a política do sistema (app.naya.ia.br/privacidade), que a Meta exige para o WhatsApp e o Instagram: o texto e o
 // âncora #exclusao são os mesmos. Exceção: aqui "Quem somos" não lista segmentos (o dono pediu para o site não citar nenhum); a política do sistema ainda os lista, e vale alinhar. Se uma mudar, a outra muda junto (a fonte é src/app/privacidade/page.tsx do repositório do sistema).
-const UPDATED = "26 de outubro de 2026";
+const UPDATED = "29 de outubro de 2026";
 
 type Section = { id?: string; title: string; body: string[] };
 
@@ -14,7 +14,8 @@ const SITE: Section[] = [
   {
     title: "Este site",
     body: [
-      "O site www.naya.ia.br não pede cadastro, não tem formulário e não usa cookies de rastreamento nem ferramentas de análise de visitas. As fontes são entregues pelo próprio site, sem chamar serviços de terceiros.",
+      "O site www.naya.ia.br não usa cookies de rastreamento nem ferramentas de análise de visitas. As fontes são entregues pelo próprio site, sem chamar servidores de terceiros.",
+      "O único formulário do site é o de interesse comercial (\"Quero conhecer a Naya\"). Ele pede nome completo, nome da empresa, WhatsApp com DDD e quantidade de unidades, e só é enviado com a sua autorização marcada por você. Usamos esses dados apenas para entrar em contato pelo WhatsApp e apresentar a Naya; eles chegam por e-mail à nossa equipe e ficam guardados só pelo tempo da conversa comercial. Para corrigir ou apagar, escreva para dev@naya.ia.br. Base legal: o seu consentimento, que você pode retirar a qualquer momento.",
       "Como qualquer site, o servidor que o hospeda registra dados técnicos de acesso, como o endereço IP e o navegador, para o site funcionar e para a segurança.",
       `Se você nos escrever por e-mail (${CONTACT_EMAIL}), usamos o que você enviar só para responder.`,
     ],

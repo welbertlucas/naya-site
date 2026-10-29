@@ -47,35 +47,37 @@ export const MAP: MapGroup[] = [
   ] },
 ];
 
-// O plano da Naya (direção do dono, 29/10/2026): um plano só, por unidade e por mês, mais a implantação paga uma vez. Valores em reais.
-// Seis destaques com o que o dono de um negócio compra; o resto agrupado em "E ainda". Cada item só afirma o que o produto faz hoje.
-// "apart" explica o que a empresa paga a terceiros (IA pelo provedor com a própria chave, decisão D0; tarifas da Meta no WhatsApp oficial), sempre visível, com o detalhe num expansor.
+// O plano da Naya (versão final do dono, 29/10/2026): um plano só, por unidade e por mês, mais a implantação paga uma vez. Valores em reais.
+// Seis blocos de funcionalidades com o que o dono de um negócio compra. Cada item só afirma o que o produto faz hoje. "ai" explica a IA com as chaves da própria empresa
+// (decisão D0) e os custos externos (provedor de IA, tarifas da Meta no WhatsApp oficial): sempre visível em resumo, com o detalhe num expansor.
 export const PLAN = {
   monthly: 599,
   setup: 997,
-  unitNote: "Por unidade: uma academia, uma clínica, um estúdio. Quem tem uma, paga uma. Usuários ilimitados, sem cobrança por acesso e sem descontos por volume.",
+  subtitle: "WhatsApp, Instagram e chat interno da equipe em um único lugar. Atendimento inteligente, automação e organização para sua operação.",
+  perDay: "Menos de R$ 20 por dia.",
+  users: "Usuários ilimitados, sem cobrança adicional por acesso.",
   setupIncludes: "Nossa equipe acompanha você durante toda a implantação, ajudando a configurar os canais, estruturar o Cérebro da Naya e preparar sua equipe para começar.",
-  highlights: [
-    { t: "Atende 24 horas", d: "No WhatsApp e no Instagram, em português, inglês e espanhol, por texto e áudio." },
-    { t: "Não inventa", d: "Responde com o Cérebro da Naya, a base que você monta e aprova." },
-    { t: "Chama a sua equipe", d: "Quando o assunto precisa de uma pessoa, a conversa vai para alguém do seu time." },
-    { t: "Volta a falar com quem sumiu", d: "Pediu preço, demonstrou interesse e parou de responder? A Naya retoma." },
-    { t: "Resume o seu dia", d: "Um e-mail no horário que você escolher: conversas, novos contatos e quem espera resposta." },
-    { t: "Toda a equipe dentro", d: "Usuários ilimitados, sem pagar por acesso adicional." },
+  features: [
+    { t: "WhatsApp + Instagram + chat interno. Tudo em um só lugar.", d: "Centralize as conversas dos seus canais de atendimento e a comunicação interna da equipe em um único ambiente, com mais organização e visibilidade da operação.",
+      note: "Instagram: a conexão de novas contas depende da aprovação do app da Naya pela Meta, em andamento." },
+    { t: "Cérebro da Naya", d: "Uma base de conhecimento construída com as informações do seu negócio e validada por você, para orientar as respostas da inteligência artificial." },
+    { t: "Pergunte à Naya", d: "Encontre informações do seu negócio usando linguagem natural, sem precisar navegar por várias telas." },
+    { t: "Atendimento inteligente 24 horas", d: "Automatize respostas, atenda em diferentes idiomas e direcione conversas para sua equipe quando necessário, conforme os canais e recursos habilitados." },
+    { t: "Mais oportunidades retomadas", d: "Recupere conversas com pessoas que demonstraram interesse e deixaram de responder, conforme os fluxos configurados." },
+    { t: "Toda a equipe conectada", d: "Usuários ilimitados, CRM, gestão de contatos, etiquetas, pesquisas de satisfação e painel de gestão." },
   ],
-  more: ["Pergunte à Naya, a busca em linguagem natural sobre o seu negócio", "pesquisa de satisfação", "CRM com contatos e etiquetas", "painel de gestão", "IA à sua escolha: OpenAI (ChatGPT), Anthropic (Claude) ou Google (Gemini), com as suas próprias chaves", "integração com o sistema do seu negócio, quando ele permite", "conector MCP para usar a Naya dentro do Claude"],
-  bands: [
-    { t: "WhatsApp + Instagram + Chat interno da equipe. Um único lugar.", d: "Centralize as conversas dos dois canais em um só ambiente, com mais organização e visibilidade para sua equipe." },
-    { t: "Você não precisa fazer tudo sozinho.", d: "A equipe da Naya acompanha sua implantação, orienta as configurações e ajuda sua operação a começar a usar a plataforma." },
-  ],
-  apartSummary: "A IA é paga por você direto ao provedor (OpenAI, Anthropic ou Google), com a sua própria chave e sem margem da Naya. No WhatsApp pela API oficial, a Meta pode cobrar tarifas por conversa.",
-  apartTitle: "Sobre os custos de IA e integrações",
-  apart: [
-    "A mensalidade cobre o acesso à Naya e às funcionalidades incluídas no plano.",
-    "Para usar os recursos de IA com provedores externos, você conecta suas próprias contas e credenciais de API dos serviços compatíveis, como OpenAI (ChatGPT), Anthropic (Claude) ou Google (Gemini). O consumo dessas APIs é cobrado diretamente pelos respectivos fornecedores.",
-    "No WhatsApp pela API oficial da Meta, podem existir tarifas adicionais conforme as regras vigentes e a utilização do serviço.",
-    "Você mantém o controle sobre suas contas e seus custos de consumo, sem pagar à Naya uma margem adicional sobre o uso dessas APIs.",
-  ],
+  ai: {
+    title: "Sua IA, suas escolhas.",
+    text: "Conecte suas próprias APIs compatíveis de OpenAI (ChatGPT), Anthropic (Claude) ou Google (Gemini). A Naya também oferece integração com Claude via MCP, dentro das capacidades disponibilizadas pela integração.",
+    costs: "Os recursos de IA utilizam as credenciais do cliente e o consumo é cobrado diretamente pelos fornecedores. O WhatsApp pela API oficial da Meta pode envolver tarifas adicionais.",
+    moreTitle: "Sobre os custos de IA e integrações",
+    more: [
+      "A mensalidade cobre o acesso à Naya e às funcionalidades incluídas no plano.",
+      "Para usar os recursos de IA com provedores externos, você conecta suas próprias contas e credenciais de API dos serviços compatíveis. O consumo dessas APIs é cobrado diretamente pelos respectivos fornecedores.",
+      "No WhatsApp pela API oficial da Meta, podem existir tarifas adicionais conforme as regras vigentes e a utilização do serviço.",
+      "Você mantém o controle sobre suas contas e seus custos de consumo, sem pagar à Naya uma margem adicional sobre o uso dessas APIs.",
+    ],
+  },
 };
 
 // Rodapé do site: só páginas que existem. Termos de uso ainda não existem (F46 no repositório do sistema): entram aqui quando o advogado aprovar.

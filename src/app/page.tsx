@@ -3,6 +3,7 @@ import { BrainVideo } from "@/components/brain-video";
 import { NayaMap } from "@/components/naya-map";
 import { HandsScroll } from "@/components/hands-scroll";
 import { LiveTranscript } from "@/components/live-transcript";
+import { LeadForm } from "@/components/lead-form";
 import { type Line, Transcript } from "@/components/transcript";
 import Link from "next/link";
 import { APP, CONTACT_EMAIL, FOOTER, MOMENTS, PLAN } from "@/content";
@@ -31,7 +32,6 @@ const RETORNO: Line[] = [
 ];
 
 const brl = (n: number) => n.toLocaleString("pt-BR");
-const perDay = (PLAN.monthly / 30).toLocaleString("pt-BR", { maximumFractionDigits: 0 });
 const h2 = "display max-w-[18ch] text-[clamp(2.125rem,4.4vw,3.5rem)] font-bold leading-[1.02]";
 const body = "max-w-[34rem] text-[1.1875rem] leading-[1.65]";
 const section = "relative z-10 flex min-h-[85vh] flex-col justify-center gap-7 px-6 py-24 sm:px-12 lg:px-16 xl:px-24";
@@ -122,56 +122,54 @@ export default function Home() {
 
         {/* Planos: um plano só. O número é o protagonista (como o relógio), ligado ao dia de 24 horas da página; a lista do que está incluso é uma lista, com filetes, não cartões. */}
         <section id="planos" aria-labelledby="t-planos" className={`${section} gap-10`}>
-          <h2 id="t-planos" className={h2}><span className="sr-only">{m.planos}. </span>Seu negócio atendendo 24/7. Mesmo quando você não está.</h2>
+          <div className="flex flex-col gap-5">
+            <h2 id="t-planos" className={h2}><span className="sr-only">{m.planos}. </span>Seu negócio atendendo 24/7. Mesmo quando você não está.</h2>
+            <p className={`${body} text-muted`}>{PLAN.subtitle}</p>
+          </div>
+          {/* Oferta à esquerda (preço, implantação, botão); funcionalidades à direita. No celular vira uma coluna, nessa ordem. */}
           <div className="grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
             <div className="flex flex-col gap-7">
-              <p className="flex flex-col gap-1">
-                <span className="display tabular text-[clamp(3.5rem,9vw,7rem)] font-extrabold leading-none"><span className="text-[0.4em] font-bold align-top">R$</span>{brl(PLAN.monthly)}</span>
-                <span className="display text-xl font-semibold">por mês, por unidade</span>
-                <span className="text-muted">Menos de R$ {perDay} por dia, pelas 24 horas de cada dia.</span>
+              <p className="flex flex-col gap-1.5">
+                <span className="display tabular whitespace-nowrap text-[clamp(3rem,6.5vw,5.5rem)] font-extrabold leading-none"><span className="text-[0.4em] font-bold align-top">R$</span>{brl(PLAN.monthly)}<span className="text-[0.32em] font-bold">,00/mês</span></span>
+                <span className="display text-xl font-semibold">por unidade</span>
+                <span className="display text-lg font-semibold">{PLAN.perDay}</span>
+                <span className="text-[1.0625rem] text-muted">{PLAN.users}</span>
               </p>
-              <p className="max-w-[30rem] text-[1.0625rem] leading-[1.6]">{PLAN.unitNote}</p>
-              <div className="flex flex-col gap-2 border-t border-line pt-6">
-                <p className="flex flex-col gap-1">
-                  <span className="display tabular text-3xl font-bold leading-none"><span className="text-[0.5em] font-bold align-top">R$</span>{brl(PLAN.setup)}</span>
-                  <span className="display text-base font-semibold">implantação única, por unidade</span>
-                </p>
-                <p className="max-w-[30rem] text-[1.0625rem] leading-[1.6] text-muted">{PLAN.setupIncludes}</p>
-                <p className="max-w-[30rem] text-[1.0625rem] leading-[1.6]"><strong className="display font-semibold">No primeiro mês: R$ {brl(PLAN.monthly + PLAN.setup)}</strong> por unidade (mensalidade e implantação). Depois, R$ {brl(PLAN.monthly)} por mês.</p>
+              <div className="flex flex-col gap-2 rounded-2xl border border-line bg-ground/60 p-5 backdrop-blur">
+                <p className="display text-lg font-semibold leading-tight">Implantação única: R$ {brl(PLAN.setup)},00</p>
+                <p className="max-w-[30rem] text-[1rem] leading-[1.6] text-muted">{PLAN.setupIncludes}</p>
+                <p className="max-w-[30rem] border-t border-line pt-3 text-[1.0625rem] leading-[1.6]"><strong className="display font-semibold">Investimento no primeiro mês: R$ {brl(PLAN.monthly + PLAN.setup)},00 por unidade.</strong> A partir do segundo mês, R$ {brl(PLAN.monthly)},00 por mês, por unidade.</p>
               </div>
               <div className="flex flex-wrap gap-3">
-                <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Quero conversar sobre a Naya")}`} className={`${btn} bg-accent text-on-accent hover:opacity-90`}>Quero conversar sobre a Naya</a>
+                <LeadForm buttonClass={`${btn} bg-accent text-on-accent hover:opacity-90`} />
               </div>
             </div>
-            {/* O quadro: seis destaques (o que o dono compra), o resto agrupado, e os custos externos sempre visíveis em uma frase, com o detalhe num expansor. */}
-            <div className="flex flex-col gap-5 rounded-2xl border border-line bg-ground/60 p-6 backdrop-blur sm:p-8">
-              <h3 className="display text-2xl font-bold leading-tight">O que a Naya faz pelo seu negócio</h3>
-              <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-                {PLAN.highlights.map((it) => (
-                  <li key={it.t} className="flex flex-col gap-0.5 border-t border-line pt-3">
-                    <span className="display font-semibold leading-snug">{it.t}</span>
-                    <span className="text-[0.9375rem] leading-[1.55] text-muted">{it.d}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="border-t border-line pt-4 text-[0.9375rem] leading-[1.6] text-muted"><span className="display font-semibold text-ink">E ainda: </span>{PLAN.more.join(" · ")}.</p>
-              <details className="border-t border-line pt-4 text-[0.9375rem] leading-[1.6] text-muted">
-                <summary className="cursor-pointer list-none marker:hidden">{PLAN.apartSummary} <span className="display font-semibold text-ink underline-offset-4 hover:underline">Saiba mais</span></summary>
-                <div className="mt-3 flex flex-col gap-2">
-                  <h4 className="display font-semibold text-ink">{PLAN.apartTitle}</h4>
-                  {PLAN.apart.map((t) => <p key={t}>{t}</p>)}
-                </div>
-              </details>
-            </div>
-          </div>
-          {/* Duas faixas: os canais num lugar só e a equipe da Naya na implantação. */}
-          <div className="grid max-w-6xl gap-6 sm:grid-cols-2">
-            {PLAN.bands.map((b) => (
-              <div key={b.t} className="flex flex-col gap-1.5 border-t border-line pt-4">
-                <h3 className="display text-xl font-bold leading-tight">{b.t}</h3>
-                <p className="max-w-[30rem] text-[1.0625rem] leading-[1.6] text-muted">{b.d}</p>
+            <div className="flex flex-col gap-5">
+              <div className="flex flex-col gap-5 rounded-2xl border border-line bg-ground/60 p-6 backdrop-blur sm:p-8">
+                <h3 className="display text-2xl font-bold leading-tight">O que a Naya faz pelo seu negócio</h3>
+                <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                  {PLAN.features.map((f, i) => (
+                    <li key={f.t} className={`flex flex-col gap-1 border-t border-line pt-3 ${i === 0 ? "sm:col-span-2" : ""}`}>
+                      <span className="display text-[1.0625rem] font-semibold leading-snug">{f.t}</span>
+                      <span className="max-w-[40rem] text-[0.9375rem] leading-[1.55] text-muted">{f.d}</span>
+                      {"note" in f && f.note && <span className="text-xs leading-[1.5] text-muted">{f.note}</span>}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            ))}
+              {/* Bloco secundário: a IA com as chaves da empresa e os custos externos, sempre visíveis em resumo. */}
+              <div className="flex flex-col gap-2 rounded-2xl border border-line p-5 sm:p-6">
+                <h3 className="display text-lg font-bold leading-tight">{PLAN.ai.title}</h3>
+                <p className="text-[0.9375rem] leading-[1.55]">{PLAN.ai.text}</p>
+                <details className="text-[0.9375rem] leading-[1.55] text-muted">
+                  <summary className="cursor-pointer list-none">{PLAN.ai.costs} <span className="display font-semibold text-ink underline-offset-4 hover:underline">Saiba mais</span></summary>
+                  <div className="mt-3 flex flex-col gap-2">
+                    <h4 className="display font-semibold text-ink">{PLAN.ai.moreTitle}</h4>
+                    {PLAN.ai.more.map((t) => <p key={t}>{t}</p>)}
+                  </div>
+                </details>
+              </div>
+            </div>
           </div>
         </section>
 
