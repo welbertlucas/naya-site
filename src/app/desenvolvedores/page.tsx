@@ -38,7 +38,7 @@ X-Naya-Assinatura: <hex>           (HMAC-SHA256 de "{X-Naya-Data}.{corpo}", com 
   {
     title: "Canais e sistemas",
     body: [
-      "A Naya atende pelo WhatsApp (API oficial da Meta ou pelo celular, por QR Code, com o seu aceite) e pelo Instagram. Para academias, lê o EVO (W12) uma vez por dia. A lista completa está em Integrações.",
+      "A Naya atende pelo WhatsApp (API oficial da Meta ou pelo celular, por QR Code, com o seu aceite) e pelo Instagram. A lista completa está em Integrações.",
       <p key="app" className="max-w-[40rem] text-[1.125rem] leading-[1.65]">Tudo isso se configura no painel, em <a href={`${APP}/login`} className="underline underline-offset-4">app.naya.ia.br</a>.</p>,
     ],
   },
