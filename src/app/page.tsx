@@ -95,7 +95,7 @@ export default function Home() {
               <Transcript lines={GENTE} />
               <ul className="flex max-w-[34rem] flex-col gap-2 text-[1.0625rem] leading-[1.55]">
                 <li>Quando não sabe, diz que vai confirmar com a equipe. Não inventa.</li>
-                <li>Não promete o que é da equipe: desconto, cobrança, orientação de saúde.</li>
+                <li>A Naya direciona à equipe assuntos que exigem decisão humana, como negociações de descontos, questões de cobrança e orientações de saúde.</li>
                 <li>Só o dono decide quem ajuda a preencher e a aprovar o que ela sabe.</li>
               </ul>
             </div>
