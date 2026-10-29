@@ -5,7 +5,7 @@ import { HandsScroll } from "@/components/hands-scroll";
 import { LiveTranscript } from "@/components/live-transcript";
 import { type Line, Transcript } from "@/components/transcript";
 import Link from "next/link";
-import { APP, CONTACT_EMAIL, MOMENTS, PLAN } from "@/content";
+import { APP, CONTACT_EMAIL, FOOTER, MOMENTS, PLAN } from "@/content";
 
 // Site da Naya (www.naya.ia.br): a página é um dia de 24 horas. Cada seção é um momento (relógio e cores mudam ao rolar). Só afirma o que o produto faz hoje.
 const HERO: Line[] = [
@@ -102,6 +102,10 @@ export default function Home() {
           <p className={body}>A pesquisa de satisfação sai sozinha depois do atendimento, e as notas chegam ao painel para você acompanhar.</p>
         </section>
 
+        <section id="fim" aria-labelledby="t-fim" className={`${section} min-h-[90vh]`}>
+          <h2 id="t-fim" className="display max-w-[14ch] text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[0.98]"><span className="sr-only">{m.fim}. </span>Amanhã, às 3h12, ela está lá de novo.</h2>
+        </section>
+
         {/* Planos: um plano só. O número é o protagonista (como o relógio), ligado ao dia de 24 horas da página; a lista do que está incluso é uma lista, com filetes, não cartões. */}
         <section id="planos" aria-labelledby="t-planos" className={section}>
           <h2 id="t-planos" className={h2}><span className="sr-only">{m.planos}. </span>Um plano só. As 24 horas do dia, todos os dias.</h2>
@@ -134,23 +138,31 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="fim" aria-labelledby="t-fim" className={`${section} min-h-[90vh]`}>
-          <h2 id="t-fim" className="display max-w-[14ch] text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[0.98]"><span className="sr-only">{m.fim}. </span>Amanhã, às 3h12, ela está lá de novo.</h2>
-          <aside aria-labelledby="t-privacidade" className="mt-16 flex max-w-xl flex-col gap-4 border-t border-line pt-8">
-            <h3 id="t-privacidade" className="display text-2xl font-bold leading-tight">Privacidade e proteção de dados</h3>
+        {/* Rodapé: privacidade e os links do site. Não é um momento do dia (sem hora no relógio). */}
+        <footer id="rodape" aria-labelledby="t-privacidade" className="relative z-10 flex flex-col gap-12 px-6 pb-16 pt-8 sm:px-12 lg:px-16 xl:px-24">
+          <aside className="flex max-w-xl flex-col gap-4 border-t border-line pt-8">
+            <h2 id="t-privacidade" className="display text-2xl font-bold leading-tight">Privacidade e proteção de dados</h2>
             <p className="display text-lg font-semibold leading-snug">Segurança e privacidade como parte da nossa tecnologia.</p>
             <p className="text-[1.0625rem] leading-[1.65]">
               A Naya.ia é desenvolvida com foco na proteção de dados pessoais e em práticas de segurança alinhadas aos princípios da Lei Geral de Proteção de Dados (LGPD).
             </p>
             <p className="text-[1.0625rem] leading-[1.65]">
               Nossa abordagem considera boas práticas internacionais de gestão da privacidade, tendo como referência a ISO/IEC 27701, padrão voltado à gestão de informações de privacidade.
-            </p>          </aside>
-          <footer className="mt-16 flex max-w-xl flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-muted">
+            </p>
+          </aside>
+          <nav aria-label="Links do site" className="grid max-w-3xl gap-8 border-t border-line pt-8 sm:grid-cols-3">
+            {FOOTER.map((g) => (
+              <div key={g.title} className="flex flex-col gap-2 text-[1.0625rem]">
+                <h3 className="display text-sm font-semibold text-muted">{g.title}</h3>
+                {g.links.map((l) => l.href.startsWith("/") ? <Link key={l.label} href={l.href} className="w-fit underline-offset-4 hover:underline">{l.label}</Link> : <a key={l.label} href={l.href} className="w-fit underline-offset-4 hover:underline">{l.label}</a>)}
+              </div>
+            ))}
+          </nav>
+          <p className="flex max-w-3xl flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
             <span>© {new Date().getFullYear()} Naya.ia</span>
-            <Link href="/privacidade" className="underline-offset-4 hover:text-ink hover:underline">Privacidade</Link>
             <a href={`mailto:${CONTACT_EMAIL}`} className="underline-offset-4 hover:text-ink hover:underline">{CONTACT_EMAIL}</a>
-          </footer>
-        </section>
+          </p>
+        </footer>
       </main>
     </>
   );

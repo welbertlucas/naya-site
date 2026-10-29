@@ -18,8 +18,9 @@ export const MOMENTS: Moment[] = [
   { id: "gente", time: "12:40", label: "Chama a equipe", tempo: "dia" },
   { id: "retorno", time: "16:00", label: "Volta a falar", tempo: "tarde" },
   { id: "satisfacao", time: "19:30", label: "Pergunta como foi", tempo: "entardecer" },
-  { id: "planos", time: "21:30", label: "Quanto custa", tempo: "noite" },
   { id: "fim", time: "23:50", label: "Fale com a Naya", tempo: "noite" },
+  { id: "planos", time: "23:59", label: "Quanto custa", tempo: "noite" }, // o dia fecha a conta; o rodapé (privacidade e links) vem depois, sem hora
+
 ];
 
 // O mapa da Naya: cada grupo é um menu (título grande, leva à seção) com submenus pequenos. x e y são % do quadro; só afirma o que o produto faz hoje.
@@ -68,3 +69,10 @@ export const PLAN = {
     "No WhatsApp oficial, a Meta cobra por conversa; esse valor é pago à Meta.",
   ],
 };
+
+// Rodapé do site: só páginas que existem. Termos de uso ainda não existem (F46 no repositório do sistema): entram aqui quando o advogado aprovar.
+export const FOOTER: { title: string; links: { label: string; href: string }[] }[] = [
+  { title: "Naya", links: [{ label: "Entrar", href: `${APP}/login` }, { label: "Quanto custa", href: "#planos" }, { label: "Privacidade", href: "/privacidade" }] },
+  { title: "Desenvolvedores", links: [{ label: "API e desenvolvedores", href: "/desenvolvedores" }, { label: "Integrações", href: "/integracoes" }] },
+  { title: "Empresa", links: [{ label: "Trabalhe conosco", href: "/trabalhe-conosco" }, { label: "Fale com a gente", href: `mailto:${CONTACT_EMAIL}` }] },
+];
