@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DocPage, type DocSection } from "@/components/doc-page";
 
-export const metadata: Metadata = { title: "Integrações", description: "Com o que a Naya se conecta hoje: WhatsApp, Instagram, EVO, o sistema do seu negócio e o Claude ou o ChatGPT.", alternates: { canonical: "/integracoes" } };
+export const metadata: Metadata = { title: "Integrações", description: "Com o que a Naya se conecta hoje: WhatsApp, Instagram, o sistema do seu negócio e o Claude ou o ChatGPT.", alternates: { canonical: "/integracoes" } };
 
 // Só o que funciona hoje. Integrações em estudo ficam fora desta lista até existirem.
 const SECTIONS: DocSection[] = [
@@ -17,8 +17,7 @@ const SECTIONS: DocSection[] = [
   {
     title: "Sistemas do negócio",
     body: [
-      "EVO (W12), para academias: a Naya lê o EVO uma vez por dia. Os alunos viram contatos, e as cobranças recusadas entram na lista de Cobranças, que sai com a sua aprovação. Só leitura: a Naya não muda nada no EVO.",
-      <p key="wh" className="max-w-[40rem] text-[1.125rem] leading-[1.65]">Qualquer outro sistema que permita integração avisa a Naya por webhook (cobrança falhou ou paga, checkout abandonado, aviso personalizado). Como fazer: <Link href="/desenvolvedores#avisos" className="underline underline-offset-4">API e desenvolvedores</Link>.</p>,
+      <p key="wh" className="max-w-[40rem] text-[1.125rem] leading-[1.65]">O sistema do seu negócio, se ele permitir integração, avisa a Naya por webhook (cobrança falhou ou paga, checkout abandonado, aviso personalizado). Como fazer: <Link href="/desenvolvedores#avisos" className="underline underline-offset-4">API e desenvolvedores</Link>.</p>,
     ],
   },
   {
