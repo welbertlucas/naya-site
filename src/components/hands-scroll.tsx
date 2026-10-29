@@ -44,7 +44,8 @@ export function HandsScroll({ heading }: { heading: ReactNode }) {
 
   return (
     <div ref={track} className="relative -mx-6 h-[150vh] sm:-mx-12 lg:-mx-16 xl:-mx-24">
-      <div className="sticky top-0 flex h-screen flex-col items-center justify-center gap-[clamp(1.5rem,4vh,3rem)]">
+      {/* O título e a conversa ficam na lateral (alinhados ao resto da página); as mãos continuam no quadro. Em tela estreita o bloco pode passar da altura da tela: min-h, não h fixa. */}
+      <div className="sticky top-0 flex min-h-screen flex-col justify-center gap-[clamp(1.5rem,4vh,3rem)] py-20 sm:h-screen sm:py-0">
         <div className="px-6 sm:px-12 lg:px-16 xl:px-24">{heading}</div>
         <div role="img" aria-label="Uma mão humana e a mão robótica azul da Naya se aproximando até os dedos se tocarem." className="relative flex w-full overflow-x-clip">
           {/* eslint-disable-next-line @next/next/no-img-element */}

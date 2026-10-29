@@ -22,12 +22,12 @@ const SATISFACAO: Line[] = [
   { at: "19:41", who: "cliente", text: "Respondi! Dei 10, a Marina foi ótima." },
 ];
 const FIM: Line[] = [
-  { at: "03:12", who: "cliente", text: "Oi, ainda dá para marcar uma aula experimental essa semana?" },
-  { at: "03:12", who: "naya", text: "Dá, sim! Temos quinta às 18h e sábado às 9h. Qual você prefere?" },
+  { at: "03:12", who: "cliente", text: "Oi! Vocês abrem no domingo?" },
+  { at: "03:12", who: "naya", text: "Oi! Aos domingos abrimos das 8h às 12h. Posso ajudar com mais alguma coisa?" },
 ];
 const RETORNO: Line[] = [
-  { at: "16:00", who: "naya", text: "Oi, Carla! Ontem você perguntou o valor do atendimento. Ficou alguma dúvida?" },
-  { at: "16:07", who: "cliente", text: "Ficou, sim: vocês parcelam?" },
+  { at: "16:00", who: "naya", text: "Oi, Carla! Ontem você perguntou o valor do nosso serviço. Ficou alguma dúvida?" },
+  { at: "16:07", who: "cliente", text: "Ficou, sim! Vocês aceitam pagamento parcelado?" },
 ];
 
 const brl = (n: number) => n.toLocaleString("pt-BR");
@@ -70,10 +70,11 @@ export default function Home() {
 
         <section id="resumo" aria-labelledby="t-resumo" className={section}>
           <h2 id="t-resumo" className={h2}><span className="sr-only">{m.resumo}. </span>Você acorda e o dia já está resumido.</h2>
+          <p className={body}>Enquanto você dorme, a Naya continua trabalhando.</p>
           <p className={body}>
-            No horário que você escolher, por padrão às 8h, chega um e-mail com as conversas da noite, os novos contatos e quem espera resposta.
+            Quando você acordar, o trabalho da noite já estará organizado: no horário que você escolher, receba um e-mail com o resumo das conversas, os novos contatos e as pessoas que ainda aguardam uma resposta.
           </p>
-          <p className={`${body} text-muted`}>Você abre o painel só para o que precisa de gente. O resto a Naya já tratou.</p>
+          <p className={`${body} text-muted`}>Você começa o dia sabendo o que aconteceu e o que precisa da sua atenção.</p>
         </section>
 
         <section id="conhecimento" aria-labelledby="t-conhecimento" className={section}>
@@ -88,20 +89,24 @@ export default function Home() {
 
         <section id="gente" aria-labelledby="t-gente" className={section}>
           {/* O título fica preso junto com as mãos (centralizado, no eixo delas) e só sobe depois de as mãos terminarem de se aproximar. */}
-          <HandsScroll heading={<div className="flex flex-col items-center gap-6"><h2 id="t-gente" className={`${h2} mx-auto max-w-[22ch] text-center`}><span className="sr-only">{m.gente}. </span>Quando o assunto exige cuidado humano, a Naya chama uma pessoa.</h2><Transcript lines={GENTE} /></div>} />
-          <ul className={`${body} flex flex-col gap-3`}>
-            <li>Se perguntarem, ela diz que é uma IA.</li>
-            <li>Quando não sabe, diz que vai confirmar com a equipe. Não inventa.</li>
-            <li>Não promete o que é da equipe: desconto, cobrança, orientação de saúde.</li>
-            <li>Só o dono decide quem ajuda a preencher e a aprovar o que ela sabe.</li>
-          </ul>
+          <HandsScroll heading={
+            <div className="flex flex-col gap-6">
+              <h2 id="t-gente" className={h2}><span className="sr-only">{m.gente}. </span>Quando o assunto exige cuidado humano, a Naya chama uma pessoa.</h2>
+              <Transcript lines={GENTE} />
+              <ul className="flex max-w-[34rem] flex-col gap-2 text-[1.0625rem] leading-[1.55]">
+                <li>Quando não sabe, diz que vai confirmar com a equipe. Não inventa.</li>
+                <li>Não promete o que é da equipe: desconto, cobrança, orientação de saúde.</li>
+                <li>Só o dono decide quem ajuda a preencher e a aprovar o que ela sabe.</li>
+              </ul>
+            </div>
+          } />
         </section>
 
         <section id="retorno" aria-labelledby="t-retorno" className={section}>
           <h2 id="t-retorno" className={h2}><span className="sr-only">{m.retorno}. </span>Pediu preço e sumiu? Ela volta para a conversa.</h2>
-          <p className={body}>A Naya retoma o contato com quem perguntou e não agendou, com quem faltou e com quem deixou a conversa parada.</p>
+          <p className={body}>Nem todo cliente decide na primeira conversa. A Naya retoma o contato com quem pediu informações, demonstrou interesse, mas parou de responder, ajudando sua empresa a manter oportunidades vivas.</p>
           <Transcript lines={RETORNO} />
-          <p className={`${body} text-muted`}>A Naya se integra ao sistema do seu negócio, desde que ele permita integração.</p>
+          <p className={`${body} text-muted`}>Mais conversas retomadas. Mais oportunidades de negócio.</p>
         </section>
 
         <section id="satisfacao" aria-labelledby="t-satisfacao" className={section}>
@@ -117,7 +122,7 @@ export default function Home() {
 
         {/* Planos: um plano só. O número é o protagonista (como o relógio), ligado ao dia de 24 horas da página; a lista do que está incluso é uma lista, com filetes, não cartões. */}
         <section id="planos" aria-labelledby="t-planos" className={`${section} gap-10`}>
-          <h2 id="t-planos" className={h2}><span className="sr-only">{m.planos}. </span>Um plano só. As 24 horas do dia, todos os dias.</h2>
+          <h2 id="t-planos" className={h2}><span className="sr-only">{m.planos}. </span>A Naya atende 24/7. Mesmo quando você não está.</h2>
           <div className="grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
             <div className="flex flex-col gap-8">
               <p className="flex flex-col gap-1">
