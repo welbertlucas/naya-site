@@ -165,12 +165,12 @@ export default function Home() {
         {/* Rodapé: privacidade (na lateral, como o resto da página) e os links do site. Não é um momento do dia (sem hora no relógio). */}
         <footer id="rodape" aria-labelledby="t-privacidade" className="relative z-10 flex flex-col gap-10 px-6 pb-16 pt-8 sm:px-12 lg:px-16 xl:px-24">
           <aside className="flex max-w-xl flex-col gap-4 border-t border-line pt-8">
-            <h2 id="t-privacidade" className="display text-2xl font-bold leading-tight">Privacidade e proteção de dados</h2>
-            <p className="display text-[1.1875rem] font-semibold leading-snug">Segurança e privacidade como parte da nossa tecnologia.</p>
-            <p className="text-[1.125rem] leading-[1.65]">
+            <h2 id="t-privacidade" className="display text-[1.4375rem] font-bold leading-tight">Privacidade e proteção de dados</h2>
+            <p className="display text-[1.125rem] font-semibold leading-snug">Segurança e privacidade como parte da nossa tecnologia.</p>
+            <p className="text-[1.0625rem] leading-[1.65]">
               A Naya.ia é desenvolvida com foco na proteção de dados pessoais e em práticas de segurança alinhadas aos princípios da Lei Geral de Proteção de Dados (LGPD).
             </p>
-            <p className="text-[1.125rem] leading-[1.65]">
+            <p className="text-[1.0625rem] leading-[1.65]">
               Nossa abordagem considera boas práticas internacionais de gestão da privacidade, tendo como referência a ISO/IEC 27701, padrão voltado à gestão de informações de privacidade.
             </p>
           </aside>
