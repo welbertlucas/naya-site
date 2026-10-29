@@ -35,6 +35,11 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(10_000),
     });
   } catch { return Response.json({ ok: false, message: LEAD_FAILED }, { status: 502 }); }
-  if (!res.ok) return Response.json({ ok: false, message: LEAD_FAILED }, { status: 502 });
+  if (!res.ok) {
+    // Só o motivo do Resend, sem a chave nem os dados do lead: aparece nos logs da Vercel para diagnosticar (ex.: domínio do remetente não verificado).
+    const why = (await res.text().catch(() => "")).slice(0, 300);
+    console.error(`interesse: o Resend recusou o e-mail (HTTP ${res.status}): ${why}`);
+    return Response.json({ ok: false, message: LEAD_FAILED }, { status: 502 });
+  }
   return Response.json({ ok: true, message: LEAD_SUCCESS });
 }
