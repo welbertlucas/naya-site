@@ -3,9 +3,10 @@ import { BrainVideo } from "@/components/brain-video";
 import { NayaMap } from "@/components/naya-map";
 import { HandsScroll } from "@/components/hands-scroll";
 import { LiveTranscript } from "@/components/live-transcript";
+import { LeadForm } from "@/components/lead-form";
 import { type Line, Transcript } from "@/components/transcript";
 import Link from "next/link";
-import { APP, CONTACT_EMAIL, MOMENTS } from "@/content";
+import { APP, CONTACT_EMAIL, FOOTER, MOMENTS, PLAN } from "@/content";
 
 // Site da Naya (www.naya.ia.br): a página é um dia de 24 horas. Cada seção é um momento (relógio e cores mudam ao rolar). Só afirma o que o produto faz hoje.
 const HERO: Line[] = [
@@ -17,11 +18,20 @@ const GENTE: Line[] = [
   { at: "12:38", who: "naya", text: "Desconto é uma decisão da nossa equipe. Vou chamar alguém para falar com você agora." },
   { at: "12:41", who: "equipe", text: "Oi! Aqui é a Marina. Vi a sua conversa e já te ajudo com isso." },
 ];
+const SATISFACAO: Line[] = [
+  { at: "19:30", who: "naya", text: "Oi, Carla! Como foi o atendimento de hoje? Responda em um minuto: naya.ia.br/p/8f2k" },
+  { at: "19:41", who: "cliente", text: "Respondi! Dei 10, a Marina foi ótima." },
+];
+const FIM: Line[] = [
+  { at: "03:12", who: "cliente", text: "Oi! Vocês abrem no domingo?" },
+  { at: "03:12", who: "naya", text: "Oi! Aos domingos abrimos das 8h às 12h. Posso ajudar com mais alguma coisa?" },
+];
 const RETORNO: Line[] = [
-  { at: "16:00", who: "naya", text: "Oi, Carla! Ontem você perguntou o valor do atendimento. Ficou alguma dúvida?" },
-  { at: "16:07", who: "cliente", text: "Ficou, sim: vocês parcelam?" },
+  { at: "16:00", who: "naya", text: "Oi, Carla! Ontem você perguntou o valor do nosso serviço. Ficou alguma dúvida?" },
+  { at: "16:07", who: "cliente", text: "Ficou, sim! Vocês aceitam pagamento parcelado?" },
 ];
 
+const brl = (n: number) => n.toLocaleString("pt-BR");
 const h2 = "display max-w-[18ch] text-[clamp(2.125rem,4.4vw,3.5rem)] font-bold leading-[1.02]";
 const body = "max-w-[34rem] text-[1.1875rem] leading-[1.65]";
 const section = "relative z-10 flex min-h-[85vh] flex-col justify-center gap-7 px-6 py-24 sm:px-12 lg:px-16 xl:px-24";
@@ -60,10 +70,11 @@ export default function Home() {
 
         <section id="resumo" aria-labelledby="t-resumo" className={section}>
           <h2 id="t-resumo" className={h2}><span className="sr-only">{m.resumo}. </span>Você acorda e o dia já está resumido.</h2>
+          <p className={body}>Enquanto você dorme, a Naya continua trabalhando.</p>
           <p className={body}>
-            No horário que você escolher, por padrão às 8h, chega um e-mail com as conversas da noite, os novos contatos e quem espera resposta.
+            Quando você acordar, o trabalho da noite já estará organizado: no horário que você escolher, receba um e-mail com o resumo das conversas, os novos contatos e as pessoas que ainda aguardam uma resposta.
           </p>
-          <p className={`${body} text-muted`}>Você abre o painel só para o que precisa de gente. O resto a Naya já tratou.</p>
+          <p className={`${body} text-muted`}>Você começa o dia sabendo o que aconteceu e o que precisa da sua atenção.</p>
         </section>
 
         <section id="conhecimento" aria-labelledby="t-conhecimento" className={section}>
@@ -78,45 +89,110 @@ export default function Home() {
 
         <section id="gente" aria-labelledby="t-gente" className={section}>
           {/* O título fica preso junto com as mãos (centralizado, no eixo delas) e só sobe depois de as mãos terminarem de se aproximar. */}
-          <HandsScroll heading={<h2 id="t-gente" className={`${h2} mx-auto max-w-[22ch] text-center`}><span className="sr-only">{m.gente}. </span>Quando o assunto exige cuidado humano, a Naya chama uma pessoa.</h2>} />
-          <Transcript lines={GENTE} />
-          <ul className={`${body} flex flex-col gap-3`}>
-            <li>Se perguntarem, ela diz que é uma IA.</li>
-            <li>Quando não sabe, diz que vai confirmar com a equipe. Não inventa.</li>
-            <li>Não promete o que é da equipe: desconto, cobrança, orientação de saúde.</li>
-            <li>Só o dono decide quem ajuda a preencher e a aprovar o que ela sabe.</li>
-          </ul>
+          <HandsScroll heading={
+            <div className="flex flex-col gap-6">
+              <h2 id="t-gente" className={h2}><span className="sr-only">{m.gente}. </span>Quando o assunto exige cuidado humano, a Naya chama uma pessoa.</h2>
+              <Transcript lines={GENTE} />
+              <ul className="flex max-w-[34rem] flex-col gap-2 text-[1.0625rem] leading-[1.55]">
+                <li>Quando não sabe, diz que vai confirmar com a equipe. Não inventa.</li>
+                <li>A Naya direciona à equipe assuntos que exigem decisão humana, como negociações de descontos, questões de cobrança e orientações de saúde.</li>
+                <li>Só o dono decide quem ajuda a preencher e a aprovar o que ela sabe.</li>
+              </ul>
+            </div>
+          } />
         </section>
 
         <section id="retorno" aria-labelledby="t-retorno" className={section}>
           <h2 id="t-retorno" className={h2}><span className="sr-only">{m.retorno}. </span>Pediu preço e sumiu? Ela volta para a conversa.</h2>
-          <p className={body}>A Naya retoma o contato com quem perguntou e não agendou, com quem faltou e com quem deixou a conversa parada.</p>
+          <p className={body}>Nem todo cliente decide na primeira conversa. A Naya retoma o contato com quem pediu informações, demonstrou interesse, mas parou de responder, ajudando sua empresa a manter oportunidades vivas.</p>
           <Transcript lines={RETORNO} />
-          <p className={`${body} text-muted`}>A Naya se integra ao sistema do seu negócio, desde que ele permita integração.</p>
+          <p className={`${body} text-muted`}>Mais conversas retomadas. Mais oportunidades de negócio.</p>
         </section>
 
         <section id="satisfacao" aria-labelledby="t-satisfacao" className={section}>
           <h2 id="t-satisfacao" className={h2}><span className="sr-only">{m.satisfacao}. </span>Depois do atendimento, pergunta como foi.</h2>
           <p className={body}>A pesquisa de satisfação sai sozinha depois do atendimento, e as notas chegam ao painel para você acompanhar.</p>
+          <Transcript lines={SATISFACAO} />
         </section>
 
         <section id="fim" aria-labelledby="t-fim" className={`${section} min-h-[90vh]`}>
           <h2 id="t-fim" className="display max-w-[14ch] text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[0.98]"><span className="sr-only">{m.fim}. </span>Amanhã, às 3h12, ela está lá de novo.</h2>
-          <aside aria-labelledby="t-privacidade" className="mt-16 flex max-w-xl flex-col gap-4 border-t border-line pt-8">
-            <h3 id="t-privacidade" className="display text-2xl font-bold leading-tight">Privacidade e proteção de dados</h3>
-            <p className="display text-lg font-semibold leading-snug">Segurança e privacidade como parte da nossa tecnologia.</p>
+          <Transcript lines={FIM} />
+        </section>
+
+        {/* Planos: um plano só. O número é o protagonista (como o relógio), ligado ao dia de 24 horas da página; a lista do que está incluso é uma lista, com filetes, não cartões. */}
+        <section id="planos" aria-labelledby="t-planos" className={`${section} gap-10`}>
+          <div className="flex flex-col gap-5">
+            <h2 id="t-planos" className={h2}><span className="sr-only">{m.planos}. </span>Seu negócio atendendo 24/7. Mesmo quando você não está.</h2>
+            <p className={`${body} text-muted`}>{PLAN.subtitle}</p>
+          </div>
+          {/* Oferta à esquerda (preço, implantação, botão); funcionalidades à direita. No celular vira uma coluna, nessa ordem. */}
+          <div className="grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
+            <div className="flex flex-col gap-7">
+              <p className="flex flex-col gap-1.5">
+                <span className="display tabular whitespace-nowrap text-[clamp(3rem,6.5vw,5.5rem)] font-extrabold leading-none"><span className="text-[0.4em] font-bold align-top">R$</span>{brl(PLAN.monthly)}<span className="text-[0.32em] font-bold">,00/mês</span></span>
+                <span className="display text-xl font-semibold">por unidade</span>
+                <span className="display text-lg font-semibold">{PLAN.perDay}</span>
+                <span className="text-[1.0625rem] text-muted">{PLAN.users}</span>
+              </p>
+              <div className="flex flex-col gap-2 rounded-2xl border border-line bg-ground/60 p-5 backdrop-blur">
+                <p className="display text-lg font-semibold leading-tight">Implantação única: R$ {brl(PLAN.setup)},00</p>
+                <p className="max-w-[30rem] text-[1rem] leading-[1.6] text-muted">{PLAN.setupIncludes}</p>
+                <p className="max-w-[30rem] border-t border-line pt-3 text-[1.0625rem] leading-[1.6]"><strong className="display font-semibold">Investimento no primeiro mês: R$ {brl(PLAN.monthly + PLAN.setup)},00 por unidade.</strong> A partir do segundo mês, R$ {brl(PLAN.monthly)},00 por mês, por unidade.</p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <LeadForm buttonClass={`${btn} bg-accent text-on-accent hover:opacity-90`} />
+              </div>
+            </div>
+            <div className="flex flex-col gap-5">
+              <div className="flex flex-col gap-5 rounded-2xl border border-line bg-ground/60 p-6 backdrop-blur sm:p-8">
+                <h3 className="display text-2xl font-bold leading-tight">O que a Naya faz pelo seu negócio</h3>
+                <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                  {PLAN.features.map((f, i) => (
+                    <li key={f.t} className={`flex flex-col gap-1 border-t border-line pt-3 ${i === 0 ? "sm:col-span-2" : ""}`}>
+                      <span className="display text-[1.0625rem] font-semibold leading-snug">{f.t}</span>
+                      <span className="max-w-[40rem] text-[0.9375rem] leading-[1.55] text-muted">{f.d}</span>
+                      {"note" in f && f.note && <span className="text-xs leading-[1.5] text-muted">{f.note}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {/* Bloco secundário: a IA com as chaves da empresa e os custos externos, sempre visíveis em resumo. */}
+              <div className="flex flex-col gap-2 rounded-2xl border border-line p-5 sm:p-6">
+                <h3 className="display text-lg font-bold leading-tight">{PLAN.ai.title}</h3>
+                <p className="text-[0.9375rem] leading-[1.55]">{PLAN.ai.text}</p>
+                <details className="text-[0.9375rem] leading-[1.55] text-muted">
+                  <summary className="cursor-pointer list-none">{PLAN.ai.costs} <span className="display font-semibold text-ink underline-offset-4 hover:underline">Saiba mais</span></summary>
+                  <div className="mt-3 flex flex-col gap-2">
+                    <h4 className="display font-semibold text-ink">{PLAN.ai.moreTitle}</h4>
+                    {PLAN.ai.more.map((t) => <p key={t}>{t}</p>)}
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Rodapé: privacidade (na lateral, como o resto da página) e os links do site. Não é um momento do dia (sem hora no relógio). */}
+        <footer id="rodape" aria-labelledby="t-privacidade" className="relative z-10 flex flex-col gap-10 px-6 pb-16 pt-8 sm:px-12 lg:px-16 xl:px-24">
+          <aside className="flex max-w-xl flex-col gap-4 border-t border-line pt-8">
+            <h2 id="t-privacidade" className="display text-[1.4375rem] font-bold leading-tight">Privacidade e proteção de dados</h2>
+            <p className="display text-[1.125rem] font-semibold leading-snug">Segurança e privacidade como parte da nossa tecnologia.</p>
             <p className="text-[1.0625rem] leading-[1.65]">
               A Naya.ia é desenvolvida com foco na proteção de dados pessoais e em práticas de segurança alinhadas aos princípios da Lei Geral de Proteção de Dados (LGPD).
             </p>
             <p className="text-[1.0625rem] leading-[1.65]">
               Nossa abordagem considera boas práticas internacionais de gestão da privacidade, tendo como referência a ISO/IEC 27701, padrão voltado à gestão de informações de privacidade.
-            </p>          </aside>
-          <footer className="mt-16 flex max-w-xl flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-muted">
+            </p>
+          </aside>
+          <nav aria-label="Links do site" className="flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-[1.0625rem]">
+            {FOOTER.map((l) => <Link key={l.href} href={l.href} className="underline-offset-4 hover:underline">{l.label}</Link>)}
+          </nav>
+          <p className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
             <span>© {new Date().getFullYear()} Naya.ia</span>
-            <Link href="/privacidade" className="underline-offset-4 hover:text-ink hover:underline">Privacidade</Link>
             <a href={`mailto:${CONTACT_EMAIL}`} className="underline-offset-4 hover:text-ink hover:underline">{CONTACT_EMAIL}</a>
-          </footer>
-        </section>
+          </p>
+        </footer>
       </main>
     </>
   );

@@ -36,7 +36,6 @@ export function LiveTranscript({ lines }: { lines: Line[] }) {
         ))}
         {typing && <li aria-hidden className="grid grid-cols-[3.25rem_1fr] gap-3"><span /><p className="display text-sm text-muted">Naya está digitando…</p></li>}
       </ol>
-      <figcaption className="mt-3 pl-5 text-sm text-muted">Conversa de exemplo, escrita para este site.</figcaption>
     </figure>
   );
 }
