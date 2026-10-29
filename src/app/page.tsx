@@ -17,6 +17,14 @@ const GENTE: Line[] = [
   { at: "12:38", who: "naya", text: "Desconto é uma decisão da nossa equipe. Vou chamar alguém para falar com você agora." },
   { at: "12:41", who: "equipe", text: "Oi! Aqui é a Marina. Vi a sua conversa e já te ajudo com isso." },
 ];
+const SATISFACAO: Line[] = [
+  { at: "19:30", who: "naya", text: "Oi, Carla! Como foi o atendimento de hoje? Responda em um minuto: naya.ia.br/p/8f2k" },
+  { at: "19:41", who: "cliente", text: "Respondi! Dei 10, a Marina foi ótima." },
+];
+const FIM: Line[] = [
+  { at: "03:12", who: "cliente", text: "Oi, ainda dá para marcar uma aula experimental essa semana?" },
+  { at: "03:12", who: "naya", text: "Dá, sim! Temos quinta às 18h e sábado às 9h. Qual você prefere?" },
+];
 const RETORNO: Line[] = [
   { at: "16:00", who: "naya", text: "Oi, Carla! Ontem você perguntou o valor do atendimento. Ficou alguma dúvida?" },
   { at: "16:07", who: "cliente", text: "Ficou, sim: vocês parcelam?" },
@@ -80,8 +88,7 @@ export default function Home() {
 
         <section id="gente" aria-labelledby="t-gente" className={section}>
           {/* O título fica preso junto com as mãos (centralizado, no eixo delas) e só sobe depois de as mãos terminarem de se aproximar. */}
-          <HandsScroll heading={<h2 id="t-gente" className={`${h2} mx-auto max-w-[22ch] text-center`}><span className="sr-only">{m.gente}. </span>Quando o assunto exige cuidado humano, a Naya chama uma pessoa.</h2>} />
-          <Transcript lines={GENTE} />
+          <HandsScroll heading={<div className="flex flex-col items-center gap-6"><h2 id="t-gente" className={`${h2} mx-auto max-w-[22ch] text-center`}><span className="sr-only">{m.gente}. </span>Quando o assunto exige cuidado humano, a Naya chama uma pessoa.</h2><Transcript lines={GENTE} /></div>} />
           <ul className={`${body} flex flex-col gap-3`}>
             <li>Se perguntarem, ela diz que é uma IA.</li>
             <li>Quando não sabe, diz que vai confirmar com a equipe. Não inventa.</li>
@@ -100,10 +107,12 @@ export default function Home() {
         <section id="satisfacao" aria-labelledby="t-satisfacao" className={section}>
           <h2 id="t-satisfacao" className={h2}><span className="sr-only">{m.satisfacao}. </span>Depois do atendimento, pergunta como foi.</h2>
           <p className={body}>A pesquisa de satisfação sai sozinha depois do atendimento, e as notas chegam ao painel para você acompanhar.</p>
+          <Transcript lines={SATISFACAO} />
         </section>
 
         <section id="fim" aria-labelledby="t-fim" className={`${section} min-h-[90vh]`}>
           <h2 id="t-fim" className="display max-w-[14ch] text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[0.98]"><span className="sr-only">{m.fim}. </span>Amanhã, às 3h12, ela está lá de novo.</h2>
+          <Transcript lines={FIM} />
         </section>
 
         {/* Planos: um plano só. O número é o protagonista (como o relógio), ligado ao dia de 24 horas da página; a lista do que está incluso é uma lista, com filetes, não cartões. */}
@@ -148,18 +157,22 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Rodapé: privacidade (curta e centralizada) e os links do site. Não é um momento do dia (sem hora no relógio). */}
-        <footer id="rodape" aria-labelledby="t-privacidade" className="relative z-10 flex flex-col items-center gap-8 px-6 pb-16 pt-8 text-center sm:px-12 lg:px-16 xl:px-24">
-          <aside className="flex max-w-xl flex-col items-center gap-2 border-t border-line pt-8">
-            <h2 id="t-privacidade" className="display text-lg font-bold leading-tight">Privacidade e proteção de dados</h2>
-            <p className="text-[0.9375rem] leading-[1.6] text-muted">
-              A Naya.ia é desenvolvida com foco na proteção de dados pessoais, alinhada aos princípios da LGPD e às boas práticas da ISO/IEC 27701, padrão de gestão de informações de privacidade.
+        {/* Rodapé: privacidade (na lateral, como o resto da página) e os links do site. Não é um momento do dia (sem hora no relógio). */}
+        <footer id="rodape" aria-labelledby="t-privacidade" className="relative z-10 flex flex-col gap-10 px-6 pb-16 pt-8 sm:px-12 lg:px-16 xl:px-24">
+          <aside className="flex max-w-xl flex-col gap-4 border-t border-line pt-8">
+            <h2 id="t-privacidade" className="display text-[1.625rem] font-bold leading-tight">Privacidade e proteção de dados</h2>
+            <p className="display text-[1.25rem] font-semibold leading-snug">Segurança e privacidade como parte da nossa tecnologia.</p>
+            <p className="text-[1.1875rem] leading-[1.65]">
+              A Naya.ia é desenvolvida com foco na proteção de dados pessoais e em práticas de segurança alinhadas aos princípios da Lei Geral de Proteção de Dados (LGPD).
+            </p>
+            <p className="text-[1.1875rem] leading-[1.65]">
+              Nossa abordagem considera boas práticas internacionais de gestão da privacidade, tendo como referência a ISO/IEC 27701, padrão voltado à gestão de informações de privacidade.
             </p>
           </aside>
-          <nav aria-label="Links do site" className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[1.0625rem]">
+          <nav aria-label="Links do site" className="flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-[1.0625rem]">
             {FOOTER.map((l) => <Link key={l.href} href={l.href} className="underline-offset-4 hover:underline">{l.label}</Link>)}
           </nav>
-          <p className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted">
+          <p className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
             <span>© {new Date().getFullYear()} Naya.ia</span>
             <a href={`mailto:${CONTACT_EMAIL}`} className="underline-offset-4 hover:text-ink hover:underline">{CONTACT_EMAIL}</a>
           </p>

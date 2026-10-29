@@ -19,7 +19,7 @@ export const MOMENTS: Moment[] = [
   { id: "retorno", time: "16:00", label: "Volta a falar", tempo: "tarde" },
   { id: "satisfacao", time: "19:30", label: "Pergunta como foi", tempo: "entardecer" },
   { id: "fim", time: "03:12", label: "Fale com a Naya", tempo: "noite" }, // o dia recomeça: a mesma hora do início
-  { id: "planos", time: "07:00", label: "Quanto custa", tempo: "manha" }, // céu claro, para ler o plano; o rodapé (privacidade e links) vem depois, sem hora
+  { id: "planos", time: "11:00", label: "Quanto custa", tempo: "dia" }, // céu claro (fim da manhã), para ler o plano; o rodapé (privacidade e links) vem depois, sem hora
 
 ];
 
