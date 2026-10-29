@@ -1,5 +1,5 @@
 // Conteúdo do site (www.naya.ia.br). Tudo que aparece aqui precisa ser verdade no produto de hoje (docs/AUDITORIA_FUNCIONAL_NAYA.md, no repositório do sistema):
-// Atende pelo WhatsApp e pelo Instagram (validado com a Meta em 26/10/2026). Piloto e preço ficam fora do site: são assunto da proposta comercial. Exemplos de conversa são identificados como exemplo na tela.
+// Atende pelo WhatsApp e pelo Instagram (validado com a Meta em 26/10/2026). O piloto fica fora do site. O preço entrou no site por decisão do dono em 29/10/2026 (PLAN abaixo). Exemplos de conversa são identificados como exemplo na tela.
 
 export const APP = "https://app.naya.ia.br";
 
@@ -18,6 +18,7 @@ export const MOMENTS: Moment[] = [
   { id: "gente", time: "12:40", label: "Chama a equipe", tempo: "dia" },
   { id: "retorno", time: "16:00", label: "Volta a falar", tempo: "tarde" },
   { id: "satisfacao", time: "19:30", label: "Pergunta como foi", tempo: "entardecer" },
+  { id: "planos", time: "21:30", label: "Quanto custa", tempo: "noite" },
   { id: "fim", time: "23:50", label: "Fale com a Naya", tempo: "noite" },
 ];
 
@@ -44,3 +45,26 @@ export const MAP: MapGroup[] = [
     { t: "Avisos do seu sistema", x: 89, y: 94 }, { t: "Se ele permitir integração", x: 72, y: 100 }, { t: "Registra cada aviso", x: 61, y: 93 },
   ] },
 ];
+
+// O plano da Naya (decisão do dono, 29/10/2026): um plano só, mensal, mais a implantação paga uma vez. Valores em reais.
+// "included" só afirma o que o produto faz hoje; "apart" é o que a empresa paga a terceiros (IA pelo provedor com a chave da própria empresa, decisão D0; tarifas da Meta no WhatsApp oficial).
+export const PLAN = {
+  monthly: 599,
+  setup: 997,
+  included: [
+    "Atendimento 24 horas no WhatsApp e no Instagram",
+    "Responde em português, inglês e espanhol, em texto e em áudio",
+    "Cérebro da Naya treinado com o seu negócio, com a sua aprovação",
+    "Chama a sua equipe quando o assunto pede uma pessoa",
+    "Volta a falar com quem pediu preço e sumiu, faltou ou parou de responder",
+    "Pesquisa de satisfação depois do atendimento",
+    "Resumo do dia por e-mail, no horário que você escolher",
+    "Painel para você e a sua equipe",
+    "Integração com o sistema do seu negócio, quando ele permite",
+  ],
+  setupIncludes: "Conectamos o WhatsApp e o Instagram, treinamos o Cérebro com você e deixamos a sua equipe pronta para usar.",
+  apart: [
+    "O uso da IA é pago por você ao provedor (Anthropic, OpenAI ou Google), com a sua própria chave. A Naya mostra o consumo no painel.",
+    "No WhatsApp oficial, a Meta cobra por conversa; esse valor é pago à Meta.",
+  ],
+};

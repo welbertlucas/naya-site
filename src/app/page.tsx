@@ -5,7 +5,7 @@ import { HandsScroll } from "@/components/hands-scroll";
 import { LiveTranscript } from "@/components/live-transcript";
 import { type Line, Transcript } from "@/components/transcript";
 import Link from "next/link";
-import { APP, CONTACT_EMAIL, MOMENTS } from "@/content";
+import { APP, CONTACT_EMAIL, MOMENTS, PLAN } from "@/content";
 
 // Site da Naya (www.naya.ia.br): a página é um dia de 24 horas. Cada seção é um momento (relógio e cores mudam ao rolar). Só afirma o que o produto faz hoje.
 const HERO: Line[] = [
@@ -22,6 +22,8 @@ const RETORNO: Line[] = [
   { at: "16:07", who: "cliente", text: "Ficou, sim: vocês parcelam?" },
 ];
 
+const brl = (n: number) => n.toLocaleString("pt-BR");
+const perDay = (PLAN.monthly / 30).toLocaleString("pt-BR", { maximumFractionDigits: 0 });
 const h2 = "display max-w-[18ch] text-[clamp(2.125rem,4.4vw,3.5rem)] font-bold leading-[1.02]";
 const body = "max-w-[34rem] text-[1.1875rem] leading-[1.65]";
 const section = "relative z-10 flex min-h-[85vh] flex-col justify-center gap-7 px-6 py-24 sm:px-12 lg:px-16 xl:px-24";
@@ -98,6 +100,38 @@ export default function Home() {
         <section id="satisfacao" aria-labelledby="t-satisfacao" className={section}>
           <h2 id="t-satisfacao" className={h2}><span className="sr-only">{m.satisfacao}. </span>Depois do atendimento, pergunta como foi.</h2>
           <p className={body}>A pesquisa de satisfação sai sozinha depois do atendimento, e as notas chegam ao painel para você acompanhar.</p>
+        </section>
+
+        {/* Planos: um plano só. O número é o protagonista (como o relógio), ligado ao dia de 24 horas da página; a lista do que está incluso é uma lista, com filetes, não cartões. */}
+        <section id="planos" aria-labelledby="t-planos" className={section}>
+          <h2 id="t-planos" className={h2}><span className="sr-only">{m.planos}. </span>Um plano só. As 24 horas do dia, todos os dias.</h2>
+          <div className="grid max-w-5xl gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
+            <div className="flex flex-col gap-8">
+              <p className="flex flex-col gap-1">
+                <span className="display tabular text-[clamp(3.5rem,9vw,7rem)] font-extrabold leading-none"><span className="text-[0.4em] font-bold align-top">R$</span>{brl(PLAN.monthly)}</span>
+                <span className="display text-xl font-semibold">por mês</span>
+                <span className="text-muted">Menos de R$ {perDay} por dia, pelas 24 horas de cada dia.</span>
+              </p>
+              <p className="flex flex-col gap-1 border-t border-line pt-6">
+                <span className="display tabular text-3xl font-bold leading-none"><span className="text-[0.5em] font-bold align-top">R$</span>{brl(PLAN.setup)}</span>
+                <span className="display text-base font-semibold">implantação, paga uma vez</span>
+                <span className="max-w-[30rem] text-muted">{PLAN.setupIncludes}</span>
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Quero a Naya no meu negócio")}`} className={`${btn} bg-accent text-on-accent hover:opacity-90`}>Quero a Naya no meu negócio</a>
+              </div>
+            </div>
+            <div className="flex flex-col gap-4">
+              <h3 className="display text-lg font-semibold">O que está incluso</h3>
+              <ul className="divide-y divide-line text-[1.0625rem] leading-[1.55]">
+                {PLAN.included.map((t) => <li key={t} className="py-2.5">{t}</li>)}
+              </ul>
+              <h3 className="display mt-4 text-base font-semibold text-muted">Pago à parte, a quem presta o serviço</h3>
+              <ul className="flex flex-col gap-2 text-sm leading-[1.6] text-muted">
+                {PLAN.apart.map((t) => <li key={t}>{t}</li>)}
+              </ul>
+            </div>
+          </div>
         </section>
 
         <section id="fim" aria-labelledby="t-fim" className={`${section} min-h-[90vh]`}>
