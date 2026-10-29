@@ -107,15 +107,16 @@ export default function Home() {
         </section>
 
         {/* Planos: um plano só. O número é o protagonista (como o relógio), ligado ao dia de 24 horas da página; a lista do que está incluso é uma lista, com filetes, não cartões. */}
-        <section id="planos" aria-labelledby="t-planos" className={section}>
+        <section id="planos" aria-labelledby="t-planos" className={`${section} gap-10`}>
           <h2 id="t-planos" className={h2}><span className="sr-only">{m.planos}. </span>Um plano só. As 24 horas do dia, todos os dias.</h2>
-          <div className="grid max-w-5xl gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
+          <div className="grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
             <div className="flex flex-col gap-8">
               <p className="flex flex-col gap-1">
                 <span className="display tabular text-[clamp(3.5rem,9vw,7rem)] font-extrabold leading-none"><span className="text-[0.4em] font-bold align-top">R$</span>{brl(PLAN.monthly)}</span>
-                <span className="display text-xl font-semibold">por mês</span>
+                <span className="display text-xl font-semibold">por unidade, por mês</span>
                 <span className="text-muted">Menos de R$ {perDay} por dia, pelas 24 horas de cada dia.</span>
               </p>
+              <p className="max-w-[30rem] text-[1.0625rem] leading-[1.6] text-muted">{PLAN.priceNote}</p>
               <p className="flex flex-col gap-1 border-t border-line pt-6">
                 <span className="display tabular text-3xl font-bold leading-none"><span className="text-[0.5em] font-bold align-top">R$</span>{brl(PLAN.setup)}</span>
                 <span className="display text-base font-semibold">implantação, paga uma vez</span>
@@ -124,41 +125,41 @@ export default function Home() {
               <div className="flex flex-wrap gap-3">
                 <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Quero a Naya no meu negócio")}`} className={`${btn} bg-accent text-on-accent hover:opacity-90`}>Quero a Naya no meu negócio</a>
               </div>
+              <div className="flex flex-col gap-2 border-t border-line pt-6">
+                <h3 className="display text-base font-semibold">{PLAN.apartTitle}</h3>
+                {PLAN.apart.map((t) => <p key={t} className="max-w-[30rem] text-sm leading-[1.6] text-muted">{t}</p>)}
+              </div>
             </div>
-            <div className="flex flex-col gap-4">
-              <h3 className="display text-lg font-semibold">O que está incluso</h3>
-              <ul className="divide-y divide-line text-[1.0625rem] leading-[1.55]">
-                {PLAN.included.map((t) => <li key={t} className="py-2.5">{t}</li>)}
-              </ul>
-              <h3 className="display mt-4 text-base font-semibold text-muted">Pago à parte, a quem presta o serviço</h3>
-              <ul className="flex flex-col gap-2 text-sm leading-[1.6] text-muted">
-                {PLAN.apart.map((t) => <li key={t}>{t}</li>)}
+            {/* O quadro do que está incluso: um painel com os itens em duas colunas, cada um com título e uma linha de explicação. */}
+            <div className="flex flex-col gap-5 rounded-2xl border border-line bg-ground/60 p-6 backdrop-blur sm:p-8">
+              <div className="flex flex-col gap-1">
+                <h3 className="display text-2xl font-bold leading-tight">O que está incluso no plano</h3>
+                <p className="text-muted"><span className="display font-semibold text-ink">{PLAN.tagline}</span> {PLAN.taglineText}</p>
+              </div>
+              <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+                {PLAN.included.map((it) => (
+                  <li key={it.t} className="flex flex-col gap-0.5 border-t border-line pt-3">
+                    <span className="display font-semibold leading-snug">{it.t}</span>
+                    <span className="text-[0.9375rem] leading-[1.55] text-muted">{it.d}</span>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
         </section>
 
-        {/* Rodapé: privacidade e os links do site. Não é um momento do dia (sem hora no relógio). */}
-        <footer id="rodape" aria-labelledby="t-privacidade" className="relative z-10 flex flex-col gap-12 px-6 pb-16 pt-8 sm:px-12 lg:px-16 xl:px-24">
-          <aside className="flex max-w-xl flex-col gap-4 border-t border-line pt-8">
-            <h2 id="t-privacidade" className="display text-2xl font-bold leading-tight">Privacidade e proteção de dados</h2>
-            <p className="display text-lg font-semibold leading-snug">Segurança e privacidade como parte da nossa tecnologia.</p>
-            <p className="text-[1.0625rem] leading-[1.65]">
-              A Naya.ia é desenvolvida com foco na proteção de dados pessoais e em práticas de segurança alinhadas aos princípios da Lei Geral de Proteção de Dados (LGPD).
-            </p>
-            <p className="text-[1.0625rem] leading-[1.65]">
-              Nossa abordagem considera boas práticas internacionais de gestão da privacidade, tendo como referência a ISO/IEC 27701, padrão voltado à gestão de informações de privacidade.
+        {/* Rodapé: privacidade (curta e centralizada) e os links do site. Não é um momento do dia (sem hora no relógio). */}
+        <footer id="rodape" aria-labelledby="t-privacidade" className="relative z-10 flex flex-col items-center gap-8 px-6 pb-16 pt-8 text-center sm:px-12 lg:px-16 xl:px-24">
+          <aside className="flex max-w-xl flex-col items-center gap-2 border-t border-line pt-8">
+            <h2 id="t-privacidade" className="display text-lg font-bold leading-tight">Privacidade e proteção de dados</h2>
+            <p className="text-[0.9375rem] leading-[1.6] text-muted">
+              A Naya.ia é desenvolvida com foco na proteção de dados pessoais, alinhada aos princípios da LGPD e às boas práticas da ISO/IEC 27701, padrão de gestão de informações de privacidade.
             </p>
           </aside>
-          <nav aria-label="Links do site" className="grid max-w-3xl gap-8 border-t border-line pt-8 sm:grid-cols-3">
-            {FOOTER.map((g) => (
-              <div key={g.title} className="flex flex-col gap-2 text-[1.0625rem]">
-                <h3 className="display text-sm font-semibold text-muted">{g.title}</h3>
-                {g.links.map((l) => l.href.startsWith("/") ? <Link key={l.label} href={l.href} className="w-fit underline-offset-4 hover:underline">{l.label}</Link> : <a key={l.label} href={l.href} className="w-fit underline-offset-4 hover:underline">{l.label}</a>)}
-              </div>
-            ))}
+          <nav aria-label="Links do site" className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[1.0625rem]">
+            {FOOTER.map((l) => <Link key={l.href} href={l.href} className="underline-offset-4 hover:underline">{l.label}</Link>)}
           </nav>
-          <p className="flex max-w-3xl flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+          <p className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted">
             <span>© {new Date().getFullYear()} Naya.ia</span>
             <a href={`mailto:${CONTACT_EMAIL}`} className="underline-offset-4 hover:text-ink hover:underline">{CONTACT_EMAIL}</a>
           </p>

@@ -18,8 +18,8 @@ export const MOMENTS: Moment[] = [
   { id: "gente", time: "12:40", label: "Chama a equipe", tempo: "dia" },
   { id: "retorno", time: "16:00", label: "Volta a falar", tempo: "tarde" },
   { id: "satisfacao", time: "19:30", label: "Pergunta como foi", tempo: "entardecer" },
-  { id: "fim", time: "23:50", label: "Fale com a Naya", tempo: "noite" },
-  { id: "planos", time: "23:59", label: "Quanto custa", tempo: "noite" }, // o dia fecha a conta; o rodapé (privacidade e links) vem depois, sem hora
+  { id: "fim", time: "03:12", label: "Fale com a Naya", tempo: "noite" }, // o dia recomeça: a mesma hora do início
+  { id: "planos", time: "07:00", label: "Quanto custa", tempo: "manha" }, // céu claro, para ler o plano; o rodapé (privacidade e links) vem depois, sem hora
 
 ];
 
@@ -47,32 +47,42 @@ export const MAP: MapGroup[] = [
   ] },
 ];
 
-// O plano da Naya (decisão do dono, 29/10/2026): um plano só, mensal, mais a implantação paga uma vez. Valores em reais.
-// "included" só afirma o que o produto faz hoje; "apart" é o que a empresa paga a terceiros (IA pelo provedor com a chave da própria empresa, decisão D0; tarifas da Meta no WhatsApp oficial).
+// O plano da Naya (texto do dono, 29/10/2026): um plano só, por unidade e por mês, mais a implantação paga uma vez. Valores em reais.
+// Cada item só afirma o que o produto faz hoje; "apart" explica o que a empresa paga a terceiros (IA pelo provedor com a própria chave, decisão D0; tarifas da Meta no WhatsApp oficial).
 export const PLAN = {
   monthly: 599,
   setup: 997,
   included: [
-    "Atendimento 24 horas no WhatsApp e no Instagram",
-    "Responde em português, inglês e espanhol, em texto e em áudio",
-    "Cérebro da Naya treinado com o seu negócio, com a sua aprovação",
-    "Chama a sua equipe quando o assunto pede uma pessoa",
-    "Volta a falar com quem pediu preço e sumiu, faltou ou parou de responder",
-    "Pesquisa de satisfação depois do atendimento",
-    "Resumo do dia por e-mail, no horário que você escolher",
-    "Painel para você e a sua equipe",
-    "Integração com o sistema do seu negócio, quando ele permite",
+    { t: "Usuários ilimitados", d: "Adicione toda a sua equipe à Naya, sem pagar por usuário adicional." },
+    { t: "Atendimento automatizado 24 horas", d: "Responda seus clientes mesmo quando sua equipe não está disponível." },
+    { t: "Inteligência artificial à sua escolha", d: "Conecte suas próprias contas e APIs de OpenAI (ChatGPT), Anthropic (Claude) ou Google (Gemini), conforme a compatibilidade dos recursos." },
+    { t: "Cérebro da Naya", d: "Uma base de conhecimento exclusiva para o seu negócio, construída com suas informações e validada por você, para respostas alinhadas à realidade da sua empresa." },
+    { t: "Pergunte à Naya", d: "Uma barra de pesquisa inteligente para consultar informações do seu negócio em linguagem natural, sem navegar por várias telas." },
+    { t: "Naya + Claude via MCP", d: "Conecte a Naya ao Claude pelo Model Context Protocol (MCP) e consulte os recursos e as informações da plataforma de dentro dele." },
+    { t: "Atendimento multilíngue", d: "Comunicação em português, inglês e espanhol, por texto e áudio, conforme os recursos habilitados." },
+    { t: "Transferência para atendimento humano", d: "A Naya identifica situações que precisam da sua equipe e direciona a conversa para uma pessoa." },
+    { t: "Recuperação de oportunidades", d: "Retome conversas com contatos que demonstraram interesse, pediram informações ou deixaram de responder, conforme os fluxos configurados." },
+    { t: "Pesquisas de satisfação", d: "Acompanhe a experiência dos clientes e identifique oportunidades de melhoria." },
+    { t: "CRM e gestão de contatos", d: "Organize conversas, contatos e etiquetas em um único ambiente." },
+    { t: "Painel de gestão", d: "Acompanhe as informações relevantes para administrar o atendimento e o relacionamento com seus clientes." },
+    { t: "Integrações com outros sistemas", d: "Conecte a Naya às ferramentas do seu negócio, conforme a disponibilidade e a compatibilidade técnica." },
   ],
+  tagline: "Uma plataforma. Muitas possibilidades.",
+  taglineText: "A Naya reúne atendimento inteligente, conhecimento empresarial, gestão de contatos e recursos de produtividade em um único ambiente.",
+  priceNote: "Por unidade, por mês. Sem cobrança adicional por usuário e sem descontos por volume: cada unidade contratada tem o mesmo valor mensal.",
   setupIncludes: "Conectamos o WhatsApp e o Instagram, treinamos o Cérebro com você e deixamos a sua equipe pronta para usar.",
+  apartTitle: "Sobre os custos de IA e integrações",
   apart: [
-    "O uso da IA é pago por você ao provedor (Anthropic, OpenAI ou Google), com a sua própria chave. A Naya mostra o consumo no painel.",
-    "No WhatsApp oficial, a Meta cobra por conversa; esse valor é pago à Meta.",
+    "A mensalidade cobre o acesso à Naya e às funcionalidades incluídas no plano.",
+    "Para usar os recursos de IA com provedores externos, você conecta suas próprias contas e credenciais de API dos serviços compatíveis, como OpenAI (ChatGPT), Anthropic (Claude) ou Google (Gemini). O consumo dessas APIs é cobrado diretamente pelos respectivos fornecedores.",
+    "No WhatsApp pela API oficial da Meta, podem existir tarifas adicionais conforme as regras vigentes e a utilização do serviço.",
+    "Você mantém o controle sobre suas contas e seus custos de consumo, sem pagar à Naya uma margem adicional sobre o uso dessas APIs.",
   ],
 };
 
 // Rodapé do site: só páginas que existem. Termos de uso ainda não existem (F46 no repositório do sistema): entram aqui quando o advogado aprovar.
-export const FOOTER: { title: string; links: { label: string; href: string }[] }[] = [
-  { title: "Naya", links: [{ label: "Entrar", href: `${APP}/login` }, { label: "Quanto custa", href: "#planos" }, { label: "Privacidade", href: "/privacidade" }] },
-  { title: "Desenvolvedores", links: [{ label: "API e desenvolvedores", href: "/desenvolvedores" }, { label: "Integrações", href: "/integracoes" }] },
-  { title: "Empresa", links: [{ label: "Trabalhe conosco", href: "/trabalhe-conosco" }, { label: "Fale com a gente", href: `mailto:${CONTACT_EMAIL}` }] },
+export const FOOTER: { label: string; href: string }[] = [
+  { label: "API e desenvolvedores", href: "/desenvolvedores" },
+  { label: "Integrações", href: "/integracoes" },
+  { label: "Privacidade", href: "/privacidade" },
 ];
