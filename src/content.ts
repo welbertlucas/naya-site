@@ -47,30 +47,28 @@ export const MAP: MapGroup[] = [
   ] },
 ];
 
-// O plano da Naya (texto do dono, 29/10/2026): um plano só, por unidade e por mês, mais a implantação paga uma vez. Valores em reais.
-// Cada item só afirma o que o produto faz hoje; "apart" explica o que a empresa paga a terceiros (IA pelo provedor com a própria chave, decisão D0; tarifas da Meta no WhatsApp oficial).
+// O plano da Naya (direção do dono, 29/10/2026): um plano só, por unidade e por mês, mais a implantação paga uma vez. Valores em reais.
+// Seis destaques com o que o dono de um negócio compra; o resto agrupado em "E ainda". Cada item só afirma o que o produto faz hoje.
+// "apart" explica o que a empresa paga a terceiros (IA pelo provedor com a própria chave, decisão D0; tarifas da Meta no WhatsApp oficial), sempre visível, com o detalhe num expansor.
 export const PLAN = {
   monthly: 599,
   setup: 997,
-  included: [
-    { t: "Usuários ilimitados", d: "Adicione toda a sua equipe à Naya, sem pagar por usuário adicional." },
-    { t: "Atendimento automatizado 24 horas", d: "Responda seus clientes mesmo quando sua equipe não está disponível." },
-    { t: "Inteligência artificial à sua escolha", d: "Conecte suas próprias contas e APIs de OpenAI (ChatGPT), Anthropic (Claude) ou Google (Gemini), conforme a compatibilidade dos recursos." },
-    { t: "Cérebro da Naya", d: "Uma base de conhecimento exclusiva para o seu negócio, construída com suas informações e validada por você, para respostas alinhadas à realidade da sua empresa." },
-    { t: "Pergunte à Naya", d: "Uma barra de pesquisa inteligente para consultar informações do seu negócio em linguagem natural, sem navegar por várias telas." },
-    { t: "Naya + Claude via MCP", d: "Conecte a Naya ao Claude pelo Model Context Protocol (MCP) e consulte os recursos e as informações da plataforma de dentro dele." },
-    { t: "Atendimento multilíngue", d: "Comunicação em português, inglês e espanhol, por texto e áudio, conforme os recursos habilitados." },
-    { t: "Transferência para atendimento humano", d: "A Naya identifica situações que precisam da sua equipe e direciona a conversa para uma pessoa." },
-    { t: "Recuperação de oportunidades", d: "Retome conversas com contatos que demonstraram interesse, pediram informações ou deixaram de responder, conforme os fluxos configurados." },
-    { t: "Pesquisas de satisfação", d: "Acompanhe a experiência dos clientes e identifique oportunidades de melhoria." },
-    { t: "CRM e gestão de contatos", d: "Organize conversas, contatos e etiquetas em um único ambiente." },
-    { t: "Painel de gestão", d: "Acompanhe as informações relevantes para administrar o atendimento e o relacionamento com seus clientes." },
-    { t: "Integrações com outros sistemas", d: "Conecte a Naya às ferramentas do seu negócio, conforme a disponibilidade e a compatibilidade técnica." },
+  unitNote: "Por unidade: uma academia, uma clínica, um estúdio. Quem tem uma, paga uma. Usuários ilimitados, sem cobrança por acesso e sem descontos por volume.",
+  setupIncludes: "Nossa equipe acompanha você durante toda a implantação, ajudando a configurar os canais, estruturar o Cérebro da Naya e preparar sua equipe para começar.",
+  highlights: [
+    { t: "Atende 24 horas", d: "No WhatsApp e no Instagram, em português, inglês e espanhol, por texto e áudio." },
+    { t: "Não inventa", d: "Responde com o Cérebro da Naya, a base que você monta e aprova." },
+    { t: "Chama a sua equipe", d: "Quando o assunto precisa de uma pessoa, a conversa vai para alguém do seu time." },
+    { t: "Volta a falar com quem sumiu", d: "Pediu preço, demonstrou interesse e parou de responder? A Naya retoma." },
+    { t: "Resume o seu dia", d: "Um e-mail no horário que você escolher: conversas, novos contatos e quem espera resposta." },
+    { t: "Toda a equipe dentro", d: "Usuários ilimitados, sem pagar por acesso adicional." },
   ],
-  tagline: "Uma plataforma. Muitas possibilidades.",
-  taglineText: "A Naya reúne atendimento inteligente, conhecimento empresarial, gestão de contatos e recursos de produtividade em um único ambiente.",
-  priceNote: "Por unidade, por mês. Sem cobrança adicional por usuário e sem descontos por volume: cada unidade contratada tem o mesmo valor mensal.",
-  setupIncludes: "Conectamos o WhatsApp e o Instagram, treinamos o Cérebro com você e deixamos a sua equipe pronta para usar.",
+  more: ["Pergunte à Naya, a busca em linguagem natural sobre o seu negócio", "pesquisa de satisfação", "CRM com contatos e etiquetas", "painel de gestão", "IA à sua escolha: OpenAI (ChatGPT), Anthropic (Claude) ou Google (Gemini), com as suas próprias chaves", "integração com o sistema do seu negócio, quando ele permite", "conector MCP para usar a Naya dentro do Claude"],
+  bands: [
+    { t: "WhatsApp + Instagram + Chat interno da equipe. Um único lugar.", d: "Centralize as conversas dos dois canais em um só ambiente, com mais organização e visibilidade para sua equipe." },
+    { t: "Você não precisa fazer tudo sozinho.", d: "A equipe da Naya acompanha sua implantação, orienta as configurações e ajuda sua operação a começar a usar a plataforma." },
+  ],
+  apartSummary: "A IA é paga por você direto ao provedor (OpenAI, Anthropic ou Google), com a sua própria chave e sem margem da Naya. No WhatsApp pela API oficial, a Meta pode cobrar tarifas por conversa.",
   apartTitle: "Sobre os custos de IA e integrações",
   apart: [
     "A mensalidade cobre o acesso à Naya e às funcionalidades incluídas no plano.",
