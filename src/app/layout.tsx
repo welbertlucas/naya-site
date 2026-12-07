@@ -5,15 +5,15 @@ import "./globals.css";
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], weight: ["500", "600", "700", "800"] });
 const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"], weight: ["400", "500"] });
 
-const DESCRIPTION = "A Naya é a atendente de IA que responde no WhatsApp e no Instagram com o que você ensinou, chama a sua equipe e volta a falar com quem sumiu.";
+const DESCRIPTION = "A Naya é a atendente de IA para academias e estúdios: responde no WhatsApp e no Instagram com o que você ensinou, chama a sua equipe e volta a falar com quem sumiu.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.naya.ia.br"),
-  title: { default: "Naya.ia: a atendente de IA do seu negócio", template: "%s · Naya.ia" },
+  title: { default: "Naya.ia: a atendente de IA da sua academia", template: "%s · Naya.ia" },
   description: DESCRIPTION,
   alternates: { canonical: "/" },
-  openGraph: { type: "website", locale: "pt_BR", siteName: "Naya.ia", title: "Naya.ia: a atendente de IA do seu negócio", description: DESCRIPTION, url: "https://www.naya.ia.br" },
-  twitter: { card: "summary_large_image", title: "Naya.ia: a atendente de IA do seu negócio", description: DESCRIPTION },
+  openGraph: { type: "website", locale: "pt_BR", siteName: "Naya.ia", title: "Naya.ia: a atendente de IA da sua academia", description: DESCRIPTION, url: "https://www.naya.ia.br" },
+  twitter: { card: "summary_large_image", title: "Naya.ia: a atendente de IA da sua academia", description: DESCRIPTION },
 };
 export const viewport: Viewport = { themeColor: "#12123a", colorScheme: "dark light" };
 

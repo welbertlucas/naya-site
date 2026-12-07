@@ -27,7 +27,7 @@ const FIM: Line[] = [
   { at: "03:12", who: "naya", text: "Oi! Aos domingos abrimos das 8h às 12h. Posso ajudar com mais alguma coisa?" },
 ];
 const RETORNO: Line[] = [
-  { at: "16:00", who: "naya", text: "Oi, Carla! Ontem você perguntou o valor do nosso serviço. Ficou alguma dúvida?" },
+  { at: "16:00", who: "naya", text: "Oi, Carla! Ontem você perguntou o valor do plano mensal. Ficou alguma dúvida?" },
   { at: "16:07", who: "cliente", text: "Ficou, sim! Vocês aceitam pagamento parcelado?" },
 ];
 
@@ -51,10 +51,11 @@ export default function Home() {
             <span className="sr-only">{m.madrugada}. </span>O cliente pergunta às 3h12. A Naya responde.
           </h1>
           <p className={`${body} text-muted`}>
-            A atendente de IA do seu negócio. Ela responde no WhatsApp com o que o Cérebro da Naya aprendeu, qualifica leads, faz follow-up e volta a falar com quem sumiu. Tudo isso enquanto você e sua equipe dormem.
+            A atendente de IA da sua academia. Ela responde no WhatsApp com o que o Cérebro da Naya aprendeu, qualifica leads, faz follow-up e volta a falar com quem sumiu. Tudo isso enquanto você e sua equipe dormem.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href={`${APP}/login`} className={`${btn} bg-accent text-on-accent hover:opacity-90`}>Entrar</a>
+            <LeadForm buttonClass={`${btn} bg-accent text-on-accent hover:opacity-90`} />
+            <a href={`${APP}/login`} className={`${btn} border border-line text-ink hover:bg-ink/10`}>Entrar</a>
           </div>
           <LiveTranscript lines={HERO} />
           <p className="max-w-[34rem] text-sm text-muted">
@@ -78,9 +79,9 @@ export default function Home() {
         </section>
 
         <section id="conhecimento" aria-labelledby="t-conhecimento" className={section}>
-          <h2 id="t-conhecimento" className={h2}><span className="sr-only">{m.conhecimento}. </span>Ela aprende o seu negócio. Você aprova o que ela sabe.</h2>
+          <h2 id="t-conhecimento" className={h2}><span className="sr-only">{m.conhecimento}. </span>Ela aprende a sua academia. Você aprova o que ela sabe.</h2>
           <p className={body}>
-            Você responde a perguntas sobre serviços, preços, regras, horários e jeito de falar. A Naya organiza o que você escreveu, e nada entra no que ela sabe sem a sua revisão.
+            Você responde a perguntas sobre planos, preços, modalidades, regras, horários e jeito de falar. A Naya organiza o que você escreveu, e nada entra no que ela sabe sem a sua revisão.
           </p>
           <p className={body}>
             Horários e serviços ficam em quadros que você atualiza em um minuto. Mudou o horário? Edite o quadro, e a Naya passa a responder o horário novo.
@@ -100,9 +101,9 @@ export default function Home() {
 
         <section id="retorno" aria-labelledby="t-retorno" className={section}>
           <h2 id="t-retorno" className={h2}><span className="sr-only">{m.retorno}. </span>Pediu preço e sumiu? Ela volta para a conversa.</h2>
-          <p className={body}>Nem todo cliente decide na primeira conversa. A Naya retoma o contato com quem pediu informações, demonstrou interesse, mas parou de responder, ajudando sua empresa a manter oportunidades vivas.</p>
+          <p className={body}>Nem todo cliente decide na primeira conversa. A Naya retoma o contato com quem pediu informações, demonstrou interesse, mas parou de responder, ajudando sua academia a manter oportunidades vivas.</p>
           <Transcript lines={RETORNO} />
-          <p className={`${body} text-muted`}>Mais conversas retomadas. Mais oportunidades de negócio.</p>
+          <p className={`${body} text-muted`}>Mais conversas retomadas. Mais chances de matrícula.</p>
         </section>
 
         <section id="satisfacao" aria-labelledby="t-satisfacao" className={section}>
@@ -114,12 +115,13 @@ export default function Home() {
         <section id="fim" aria-labelledby="t-fim" className={`${section} min-h-[90vh]`}>
           <h2 id="t-fim" className="display max-w-[14ch] text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[0.98]"><span className="sr-only">{m.fim}. </span>Amanhã, às 3h12, ela está lá de novo.</h2>
           <Transcript lines={FIM} />
+          <div><LeadForm buttonClass={`${btn} bg-accent text-on-accent hover:opacity-90`} /></div>
         </section>
 
         {/* Planos: um plano só. O número é o protagonista (como o relógio), ligado ao dia de 24 horas da página; a lista do que está incluso é uma lista, com filetes, não cartões. */}
         <section id="planos" aria-labelledby="t-planos" className={`${section} gap-10`}>
           <div className="flex flex-col gap-5">
-            <h2 id="t-planos" className={h2}><span className="sr-only">{m.planos}. </span>Seu negócio atendendo 24/7. Mesmo quando você não está.</h2>
+            <h2 id="t-planos" className={h2}><span className="sr-only">{m.planos}. </span>Sua academia atendendo 24/7. Mesmo quando você não está.</h2>
             <p className={`${body} text-muted`}>{PLAN.subtitle}</p>
           </div>
           {/* Oferta à esquerda (preço, implantação, botão); funcionalidades à direita. No celular vira uma coluna, nessa ordem. */}
@@ -142,7 +144,7 @@ export default function Home() {
             </div>
             <div className="flex flex-col gap-5">
               <div className="flex flex-col gap-5 rounded-2xl border border-line bg-ground/60 p-6 backdrop-blur sm:p-8">
-                <h3 className="display text-2xl font-bold leading-tight">O que a Naya faz pelo seu negócio</h3>
+                <h3 className="display text-2xl font-bold leading-tight">O que a Naya faz pela sua academia</h3>
                 <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
                   {PLAN.features.map((f, i) => (
                     <li key={f.t} className={`flex flex-col gap-1 border-t border-line pt-3 ${i === 0 ? "sm:col-span-2" : ""}`}>

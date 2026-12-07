@@ -25,7 +25,7 @@ export function validateLead(input: Record<string, unknown>): { ok: true; lead: 
   const str = (k: string, max: number) => (typeof input[k] === "string" ? (input[k] as string).trim().slice(0, max) : "");
   const name = str("name", LEAD_MAX.name), company = str("company", LEAD_MAX.company), whatsapp = str("whatsapp", LEAD_MAX.whatsapp);
   if (name.split(/\s+/).filter(Boolean).length < 2) errors.name = "Escreva o nome completo.";
-  if (company.length < 2) errors.company = "Escreva o nome da empresa.";
+  if (company.length < 2) errors.company = "Escreva o nome da academia.";
   const phone = normalizeWhatsapp(whatsapp);
   if (!phone) errors.whatsapp = "Escreva o WhatsApp com DDD, por exemplo (61) 99999-9999.";
   if (!isUnits(input.units)) errors.units = "Escolha a quantidade de unidades.";

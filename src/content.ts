@@ -14,7 +14,7 @@ export const MOMENTS: Moment[] = [
   { id: "madrugada", time: "03:12", label: "Responde na hora", tempo: "noite" },
   { id: "naya", time: "05:30", label: "Conheça a Naya", tempo: "noite" },
   { id: "resumo", time: "08:00", label: "O dia já resumido", tempo: "manha" },
-  { id: "conhecimento", time: "09:30", label: "Aprende o seu negócio", tempo: "dia" },
+  { id: "conhecimento", time: "09:30", label: "Aprende a sua academia", tempo: "dia" },
   { id: "gente", time: "12:40", label: "Chama a equipe", tempo: "dia" },
   { id: "retorno", time: "16:00", label: "Volta a falar", tempo: "tarde" },
   { id: "satisfacao", time: "19:30", label: "Pergunta como foi", tempo: "entardecer" },
@@ -30,7 +30,7 @@ export const MAP: MapGroup[] = [
   { id: "atende", title: "Atende", href: "#madrugada", x: 25, y: 20, items: [
     { t: "WhatsApp", x: 8, y: 9 }, { t: "Português, inglês e espanhol", x: 34, y: 6 }, { t: "Entende e responde áudio", x: 7, y: 33 }, { t: "Instagram", x: 38, y: 33 },
   ] },
-  { id: "aprende", title: "Aprende o negócio", href: "#conhecimento", x: 75, y: 20, items: [
+  { id: "aprende", title: "Aprende a academia", href: "#conhecimento", x: 75, y: 20, items: [
     { t: "Serviços e preços", x: 91, y: 8 }, { t: "Horários", x: 62, y: 7 }, { t: "Modalidades e grade de aulas", x: 90, y: 33 }, { t: "Você aprova o que ela sabe", x: 62, y: 33 },
   ] },
   { id: "equipe", title: "Chama a equipe", href: "#gente", x: 12, y: 58, items: [
@@ -53,15 +53,15 @@ export const MAP: MapGroup[] = [
 export const PLAN = {
   monthly: 599,
   setup: 997,
-  subtitle: "WhatsApp, Instagram e chat interno da equipe em um único lugar. Atendimento inteligente, automação e organização para sua operação.",
+  subtitle: "WhatsApp, Instagram e chat interno da equipe em um único lugar. Atendimento inteligente, automação e organização para a sua academia.",
   perDay: "Menos de R$ 20 por dia.",
   users: "Usuários ilimitados, sem cobrança adicional por acesso.",
   setupIncludes: "Nossa equipe acompanha você durante toda a implantação, ajudando a configurar os canais, estruturar o Cérebro da Naya e preparar sua equipe para começar.",
   features: [
     { t: "WhatsApp + Instagram + chat interno. Tudo em um só lugar.", d: "Centralize as conversas dos seus canais de atendimento e a comunicação interna da equipe em um único ambiente, com mais organização e visibilidade da operação.",
       note: "Instagram: a conexão de novas contas depende da aprovação do app da Naya pela Meta, em andamento." },
-    { t: "Cérebro da Naya", d: "Uma base de conhecimento construída com as informações do seu negócio e validada por você, para orientar as respostas da inteligência artificial." },
-    { t: "Pergunte à Naya", d: "Encontre informações do seu negócio usando linguagem natural, sem precisar navegar por várias telas." },
+    { t: "Cérebro da Naya", d: "Uma base de conhecimento construída com as informações da sua academia e validada por você, para orientar as respostas da inteligência artificial." },
+    { t: "Pergunte à Naya", d: "Encontre informações da sua academia usando linguagem natural, sem precisar navegar por várias telas." },
     { t: "Atendimento inteligente 24 horas", d: "Automatize respostas, atenda em diferentes idiomas e direcione conversas para sua equipe quando necessário, conforme os canais e recursos habilitados." },
     { t: "Mais oportunidades retomadas", d: "Recupere conversas com pessoas que demonstraram interesse e deixaram de responder, conforme os fluxos configurados." },
     { t: "Toda a equipe conectada", d: "Usuários ilimitados, CRM, gestão de contatos, etiquetas, pesquisas de satisfação e painel de gestão." },
