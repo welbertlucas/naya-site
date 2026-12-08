@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Política de privacidade", descripti
 
 // Esta página tem duas partes. A primeira é deste site. A segunda REPETE a política do sistema (app.naya.ia.br/privacidade), que a Meta exige para o WhatsApp e o Instagram: o texto e o
 // âncora #exclusao são os mesmos. Exceção: aqui "Quem somos" não lista segmentos (o dono pediu para o site não citar nenhum); a política do sistema ainda os lista, e vale alinhar. Se uma mudar, a outra muda junto (a fonte é src/app/privacidade/page.tsx do repositório do sistema).
-const UPDATED = "29 de outubro de 2026";
+const UPDATED = "7 de dezembro de 2026";
 
 type Section = { id?: string; title: string; body: string[] };
 
@@ -26,7 +26,7 @@ const SISTEMA: Section[] = [
   {
     title: "Quem somos",
     body: [
-      "A Naya.ia é uma atendente de inteligência artificial usada por negócios de serviço para responder os clientes pelo WhatsApp e Instagram.",
+      "A Naya.ia é uma atendente de inteligência artificial usada por academias e estúdios para responder os clientes pelo WhatsApp e Instagram.",
       "Quando você conversa com uma empresa que usa a Naya.ia, essa empresa é a responsável pelos seus dados (controladora, pela LGPD). A Naya.ia trata os dados em nome dela (operadora), só para fazer o atendimento.",
     ],
   },
@@ -64,7 +64,7 @@ const SISTEMA: Section[] = [
 const CONTATO: Section = {
   title: "Falar com a gente sobre privacidade",
   body: [
-    `Dúvidas sobre esta política, sobre este site ou sobre a Naya.ia: escreva para ${CONTACT_EMAIL}. Pedidos sobre as suas conversas com um negócio específico são atendidos por esse negócio, como descrito acima.`,
+    `Dúvidas sobre esta política, sobre este site ou sobre a Naya.ia: escreva para ${CONTACT_EMAIL}. Pedidos sobre as suas conversas com uma empresa específica são atendidos por essa empresa, como descrito acima.`,
     "Quando esta política mudar, a data no topo mostra a última atualização.",
   ],
 };
@@ -91,7 +91,7 @@ export default function Privacy() {
           <h1 className="display text-[clamp(2.25rem,5vw,3.5rem)] font-bold leading-[1.02]">Política de privacidade</h1>
           <p className="text-muted">Atualizada em {UPDATED}.</p>
           <p className="max-w-[40rem] text-[1.125rem] leading-[1.65] text-muted">
-            Duas partes: o que este site faz com os seus dados e como a Naya trata os dados de quem conversa com os negócios que a usam.
+            Duas partes: o que este site faz com os seus dados e como a Naya trata os dados de quem conversa com as academias e os estúdios que a usam.
           </p>
         </header>
 
