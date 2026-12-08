@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Code, DocPage, type DocSection } from "@/components/doc-page";
 import { APP, CONTACT_EMAIL } from "@/content";
 
-export const metadata: Metadata = { title: "API e desenvolvedores", description: "Como o sistema do seu negócio avisa a Naya e como ler a Naya a partir do Claude ou do ChatGPT.", alternates: { canonical: "/desenvolvedores" } };
+export const metadata: Metadata = { title: "API e desenvolvedores", description: "Como o sistema da sua academia avisa a Naya e como ler a Naya a partir do Claude ou do ChatGPT.", alternates: { canonical: "/desenvolvedores" } };
 
 // Só o que existe hoje no sistema (app.naya.ia.br): o webhook de avisos (Configurações > Integrações) e o conector MCP. Nada de API pública além disso.
 const SECTIONS: DocSection[] = [
@@ -10,7 +10,7 @@ const SECTIONS: DocSection[] = [
     id: "avisos",
     title: "Webhook de avisos: o seu sistema avisa a Naya",
     body: [
-      "O sistema do seu negócio (financeiro, vendas, checkout) manda um aviso para a Naya quando algo acontece: uma cobrança falhou ou foi paga, um checkout foi abandonado, ou um aviso personalizado. A Naya registra o aviso, liga ao contato pelo telefone e mostra tudo em Configurações > Integrações. Nenhuma mensagem sai só por causa do aviso: o que a Naya faz com ele (por exemplo, a lista de Cobranças) passa pela sua aprovação.",
+      "O sistema da sua academia (financeiro, vendas, checkout) manda um aviso para a Naya quando algo acontece: uma cobrança falhou ou foi paga, um checkout foi abandonado, ou um aviso personalizado. A Naya registra o aviso, liga ao contato pelo telefone e mostra tudo em Configurações > Integrações. Nenhuma mensagem sai só por causa do aviso: o que a Naya faz com ele (por exemplo, a lista de Cobranças) passa pela sua aprovação.",
       "O endereço e a chave da integração são criados no painel, em Configurações > Integrações. Cada integração tem a sua chave; a empresa vem do endereço, nunca do corpo do aviso.",
       <Code key="req">{`POST https://app.naya.ia.br/api/integracoes/<id-da-integracao>/avisos
 Content-Type: application/json
