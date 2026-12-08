@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { LEAD_FAILED, LEAD_MAX, type LeadErrors, UNITS, validateLead } from "@/lib/lead-rules";
 
 // Formulário de interesse comercial: abre numa janela (dialog nativo) a partir do botão "Quero conhecer a Naya".
+// O botão aparece mais de uma vez na página, por isso os ids saem do useId.
 // Valida no navegador com as mesmas regras do servidor, manda para /api/interesse e só mostra "recebido" quando o servidor confirma.
 type State = { kind: "editando" } | { kind: "enviando" } | { kind: "recebido"; message: string } | { kind: "erro"; message: string };
 
@@ -13,6 +14,7 @@ const label = "display flex flex-col gap-1 text-sm font-semibold";
 
 export function LeadForm({ buttonClass }: { buttonClass: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const id = useId();
   const [state, setState] = useState<State>({ kind: "editando" });
   const [errors, setErrors] = useState<LeadErrors>({});
 
@@ -39,10 +41,10 @@ export function LeadForm({ buttonClass }: { buttonClass: string }) {
   return (
     <>
       <button type="button" onClick={open} className={buttonClass}>Quero conhecer a Naya</button>
-      <dialog ref={dialog} aria-labelledby="t-interesse" className="m-auto w-[min(92vw,30rem)] rounded-2xl border border-line bg-ground p-0 text-ink shadow-xl backdrop:bg-black/50" data-tempo="dia">
+      <dialog ref={dialog} aria-labelledby={`${id}-titulo`} className="m-auto w-[min(92vw,30rem)] rounded-2xl border border-line bg-ground p-0 text-ink shadow-xl backdrop:bg-black/50" data-tempo="dia">
         <div className="flex flex-col gap-5 p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4">
-            <h3 id="t-interesse" className="display text-2xl font-bold leading-tight">Quero conhecer a Naya</h3>
+            <h3 id={`${id}-titulo`} className="display text-2xl font-bold leading-tight">Quero conhecer a Naya</h3>
             <button type="button" onClick={close} aria-label="Fechar" className="display -mr-2 -mt-1 rounded-lg px-2 py-1 text-xl leading-none text-muted hover:text-ink">×</button>
           </div>
           {state.kind === "recebido" ? (
@@ -54,16 +56,16 @@ export function LeadForm({ buttonClass }: { buttonClass: string }) {
             <form onSubmit={submit} noValidate className="flex flex-col gap-4">
               <p className="text-[0.9375rem] leading-[1.55] text-muted">Quatro perguntas. A gente te chama no WhatsApp para apresentar a Naya.</p>
               <label className={label}>Nome completo
-                <input name="name" required maxLength={LEAD_MAX.name} autoComplete="name" className={field} aria-invalid={!!errors.name} aria-describedby={errors.name ? "e-name" : undefined} />
-                {errors.name && <span id="e-name" className="font-normal text-[#a4262c]">{errors.name}</span>}
+                <input name="name" required maxLength={LEAD_MAX.name} autoComplete="name" className={field} aria-invalid={!!errors.name} aria-describedby={errors.name ? `${id}-name` : undefined} />
+                {errors.name && <span id={`${id}-name`} className="font-normal text-[#a4262c]">{errors.name}</span>}
               </label>
-              <label className={label}>Nome da empresa
-                <input name="company" required maxLength={LEAD_MAX.company} autoComplete="organization" className={field} aria-invalid={!!errors.company} aria-describedby={errors.company ? "e-company" : undefined} />
-                {errors.company && <span id="e-company" className="font-normal text-[#a4262c]">{errors.company}</span>}
+              <label className={label}>Nome da academia ou estúdio
+                <input name="company" required maxLength={LEAD_MAX.company} autoComplete="organization" className={field} aria-invalid={!!errors.company} aria-describedby={errors.company ? `${id}-company` : undefined} />
+                {errors.company && <span id={`${id}-company`} className="font-normal text-[#a4262c]">{errors.company}</span>}
               </label>
               <label className={label}>WhatsApp com DDD
-                <input name="whatsapp" required inputMode="tel" maxLength={LEAD_MAX.whatsapp} autoComplete="tel-national" placeholder="(61) 99999-9999" className={field} aria-invalid={!!errors.whatsapp} aria-describedby={errors.whatsapp ? "e-whatsapp" : undefined} />
-                {errors.whatsapp && <span id="e-whatsapp" className="font-normal text-[#a4262c]">{errors.whatsapp}</span>}
+                <input name="whatsapp" required inputMode="tel" maxLength={LEAD_MAX.whatsapp} autoComplete="tel-national" placeholder="(61) 99999-9999" className={field} aria-invalid={!!errors.whatsapp} aria-describedby={errors.whatsapp ? `${id}-whatsapp` : undefined} />
+                {errors.whatsapp && <span id={`${id}-whatsapp`} className="font-normal text-[#a4262c]">{errors.whatsapp}</span>}
               </label>
               <fieldset className="flex flex-col gap-2">
                 <legend className="display mb-1 text-sm font-semibold">Quantidade de unidades</legend>
