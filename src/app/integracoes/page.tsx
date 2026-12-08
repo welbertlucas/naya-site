@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DocPage, type DocSection } from "@/components/doc-page";
 
-export const metadata: Metadata = { title: "Integrações", description: "Com o que a Naya se conecta hoje: WhatsApp, Instagram, o sistema do seu negócio e o Claude ou o ChatGPT.", alternates: { canonical: "/integracoes" } };
+export const metadata: Metadata = { title: "Integrações", description: "Com o que a Naya se conecta hoje: WhatsApp, Instagram, o sistema da sua academia e o Claude ou o ChatGPT.", alternates: { canonical: "/integracoes" } };
 
 // Só o que funciona hoje. Integrações em estudo ficam fora desta lista até existirem.
 const SECTIONS: DocSection[] = [
@@ -10,14 +10,14 @@ const SECTIONS: DocSection[] = [
     title: "Canais de atendimento",
     body: [
       "WhatsApp pela API oficial da Meta: modelos de mensagem aprovados, janela de 24 horas e envio em massa pelas regras da Meta. A Meta cobra por conversa; esse valor é pago a ela.",
-      "WhatsApp pelo celular (QR Code): conecta um número do negócio pelo aparelho, sem a API oficial. É uma via não oficial, com riscos próprios (o WhatsApp pode limitar ou bloquear o número), por isso pede o seu aceite e um número dedicado.",
-      "Instagram: mensagens diretas da conta profissional do negócio, conectada pelo login do Instagram.",
+      "WhatsApp pelo celular (QR Code): conecta um número da academia pelo aparelho, sem a API oficial. É uma via não oficial, com riscos próprios (o WhatsApp pode limitar ou bloquear o número), por isso pede o seu aceite e um número dedicado.",
+      "Instagram: mensagens diretas da conta profissional da academia, conectada pelo login do Instagram.",
     ],
   },
   {
-    title: "Sistemas do negócio",
+    title: "Sistemas da academia",
     body: [
-      <p key="wh" className="max-w-[40rem] text-[1.125rem] leading-[1.65]">O sistema do seu negócio, se ele permitir integração, avisa a Naya por webhook (cobrança falhou ou paga, checkout abandonado, aviso personalizado). Como fazer: <Link href="/desenvolvedores#avisos" className="underline underline-offset-4">API e desenvolvedores</Link>.</p>,
+      <p key="wh" className="max-w-[40rem] text-[1.125rem] leading-[1.65]">O sistema da sua academia, se ele permitir integração, avisa a Naya por webhook (cobrança falhou ou paga, checkout abandonado, aviso personalizado). Como fazer: <Link href="/desenvolvedores#avisos" className="underline underline-offset-4">API e desenvolvedores</Link>.</p>,
     ],
   },
   {
