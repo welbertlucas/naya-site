@@ -59,7 +59,7 @@ export function LeadForm({ buttonClass }: { buttonClass: string }) {
                 <input name="name" required maxLength={LEAD_MAX.name} autoComplete="name" className={field} aria-invalid={!!errors.name} aria-describedby={errors.name ? `${id}-name` : undefined} />
                 {errors.name && <span id={`${id}-name`} className="font-normal text-[#a4262c]">{errors.name}</span>}
               </label>
-              <label className={label}>Nome da academia
+              <label className={label}>Nome da academia ou estúdio
                 <input name="company" required maxLength={LEAD_MAX.company} autoComplete="organization" className={field} aria-invalid={!!errors.company} aria-describedby={errors.company ? `${id}-company` : undefined} />
                 {errors.company && <span id={`${id}-company`} className="font-normal text-[#a4262c]">{errors.company}</span>}
               </label>

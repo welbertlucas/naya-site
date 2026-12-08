@@ -51,7 +51,7 @@ export default function Home() {
             <span className="sr-only">{m.madrugada}. </span>O cliente pergunta às 3h12. A Naya responde.
           </h1>
           <p className={`${body} text-muted`}>
-            A atendente de IA da sua academia. Ela responde no WhatsApp com o que o Cérebro da Naya aprendeu, qualifica leads, faz follow-up e volta a falar com quem sumiu. Tudo isso enquanto você e sua equipe dormem.
+            A atendente de IA da sua academia ou estúdio. Ela responde no WhatsApp com o que o Cérebro da Naya aprendeu, qualifica leads, faz follow-up e volta a falar com quem sumiu. Tudo isso enquanto você e sua equipe dormem.
           </p>
           <div className="flex flex-wrap gap-3">
             <LeadForm buttonClass={`${btn} bg-accent text-on-accent hover:opacity-90`} />
@@ -121,7 +121,7 @@ export default function Home() {
         {/* Planos: um plano só. O número é o protagonista (como o relógio), ligado ao dia de 24 horas da página; a lista do que está incluso é uma lista, com filetes, não cartões. */}
         <section id="planos" aria-labelledby="t-planos" className={`${section} gap-10`}>
           <div className="flex flex-col gap-5">
-            <h2 id="t-planos" className={h2}><span className="sr-only">{m.planos}. </span>Sua academia atendendo 24/7. Mesmo quando você não está.</h2>
+            <h2 id="t-planos" className={h2}><span className="sr-only">{m.planos}. </span>Respondendo 24 horas por dia. Mesmo com a recepção fechada.</h2>
             <p className={`${body} text-muted`}>{PLAN.subtitle}</p>
           </div>
           {/* Oferta à esquerda (preço, implantação, botão); funcionalidades à direita. No celular vira uma coluna, nessa ordem. */}
